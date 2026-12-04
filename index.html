@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  احفظي الملف باسم index.html
+  عدلي الجزء اللي بين CONFIG فقط. المنتجات بتتعدل من Google Sheets مش من هنا.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجري</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f6f8;color:#222}
+header{background:#1d4ed8;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0}
+button{font-family:inherit;cursor:pointer}
+#cartBtn{background:#fff;color:#1d4ed8;border:0;border-radius:20px;padding:8px 14px;font-size:15px}
+#msg{padding:10px 16px;font-size:13px;color:#7a5200;background:#fff4d6;display:none}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002;display:flex;flex-direction:column}
+.card .img{height:110px;background:#e5e7eb center/cover;display:flex;align-items:center;justify-content:center;font-size:34px}
+.card .b{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:15px}.card p{margin:0;font-size:12px;color:#666;flex:1}
+.price{font-weight:bold;color:#1d4ed8}
+.card button{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:8px}
+.card button:disabled{background:#aaa}
+#cart{position:fixed;inset:0;background:#0007;display:none;z-index:10}
+#cart .p{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:16px 16px 0 0;padding:16px;max-height:90vh;overflow:auto}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.row button{width:28px;height:28px;border-radius:50%;border:1px solid #1d4ed8;background:#fff;color:#1d4ed8;font-size:16px}
+input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-family:inherit;font-size:14px}
+.pay{background:#eef3ff;border-radius:8px;padding:10px;font-size:13px;margin:8px 0}
+#order{width:100%;background:#25d366;color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;margin-top:6px}
+#close{background:none;border:0;font-size:14px;color:#666;margin-top:8px;width:100%}
+</style>
+</head>
+<body>
+<script>
+/* ========== CONFIG (عدلي هنا بس) ========== */
+var CONFIG = {
+  storeName: "متجري",
+  whatsapp: "201132415324",        // رقمك بالصيغة الدولية من غير +، مثال 201132415324
+  walletNumber: "01132415324",     // رقم المحفظة
+  walletName: "Basma",
+  shipping: "مصاريف التوصيل بنتفق عليها في الواتساب",
+  currency: "جنيه",
+  // رابط CSV من Google Sheets (File > Share > Publish to web > CSV). سيبيه فاضي لو لسه.
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRQQHUPvWlhveEwKFhpLyyolCzUeHA69FU1pLpcsOgp8OA5zXzChtWTVhYwmhLLOEHfhMTb_2rwAPV0/pub?gid=0&single=true&output=csv"
+};
+/* ========== منتجات احتياطية: بتظهر لو الشيت مش شغال ========== */
+var FALLBACK = [
+  {name:"Arduino Uno",price:0,description:"منتج تجريبي",image:"",available:true},
+  {name:"حامل موبايل",price:0,description:"منتج تجريبي",image:"",available:true},
+  {name:"كابل USB-C",price:0,description:"منتج تجريبي",image:"",available:true}
+];
+/* ========== نهاية الإعدادات ========== */
+</script>
+<header><h1 id="title"></h1><button id="cartBtn" onclick="openCart()">السلة (<span id="cnt">0</span>)</button></header>
+<div id="msg"></div>
+<div id="grid"></div>
+<div id="cart"><div class="p">
+  <h2 style="margin:0 0 8px">السلة</h2>
+  <div id="items"></div>
+  <div class="row"><b>الاجمالي</b><b id="total"></b></div>
+  <input id="cname" placeholder="الاسم">
+  <textarea id="caddr" rows="2" placeholder="العنوان"></textarea>
+  <div class="pay" id="pay"></div>
+  <button id="order" onclick="sendOrder()">اطلب على واتساب</button>
+  <button id="close" onclick="closeCart()">رجوع</button>
+</div></div>
+<script>
+var products=[],cart={};
+function parseCSV(t){
+  var rows=[],r=[],f="",q=false,i,c;
+  t=t.replace(/^\uFEFF/,"");
+  for(i=0;i<t.length;i++){c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c=='"') q=true;
+    else if(c==','){r.push(f);f=""}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&t[i+1]=='\n')i++; r.push(f);f=""; rows.push(r);r=[] }
+    else f+=c;
+  }
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  return rows.filter(function(x){return x.join("").trim()!==""});
+}
+function rowsToProducts(rows){
+  if(rows.length<2) return [];
+  var h=rows[0].map(function(x){return x.trim().toLowerCase()});
+  var ix=function(n){return h.indexOf(n)};
+  var out=[];
+  for(var i=1;i<rows.length;i++){
+    var r=rows[i],name=(r[ix("name")]||"").trim();
+    if(!name) continue;
+    var av=(r[ix("available")]||"yes").trim().toLowerCase();
+    out.push({name:name,
+      price:parseFloat((r[ix("price")]||"0").replace(/[^\d.]/g,""))||0,
+      description:(r[ix("description")]||"").trim(),
+      image:(r[ix("image")]||"").trim(),
+      available:!(av==="no"||av==="لا"||av==="false"||av==="0")});
+  }
+  return out;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function priceText(p){return p>0?p+" "+CONFIG.currency:"السعر عند السؤال"}
+function render(){
+  var g=document.getElementById("grid");
+  g.innerHTML=products.map(function(p,i){
+    var img=/^https?:\/\//.test(p.image)?'style="background-image:url(\''+esc(p.image)+'\')"':'';
+    return '<div class="card"><div class="img" '+img+'>'+(img?'':'📦')+'</div><div class="b"><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="price">'+priceText(p.price)+'</div><button '+(p.available?'':'disabled')+' onclick="add('+i+')">'+(p.available?'اضف للسلة':'غير متاح')+'</button></div></div>';
+  }).join("");
+}
+function add(i){cart[i]=(cart[i]||0)+1;upd()}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];upd()}
+function upd(){
+  var n=0,t=0,h="";
+  for(var k in cart){var p=products[k];n+=cart[k];t+=p.price*cart[k];
+    h+='<div class="row"><span>'+esc(p.name)+'</span><span><button onclick="chg('+k+',-1)">-</button> '+cart[k]+' <button onclick="chg('+k+',1)">+</button></span></div>'}
+  document.getElementById("cnt").textContent=n;
+  document.getElementById("items").innerHTML=h||'<div class="row">السلة فاضية</div>';
+  document.getElementById("total").textContent=t>0?t+" "+CONFIG.currency:"-";
+}
+function openCart(){upd();document.getElementById("cart").style.display="block"}
+function closeCart(){document.getElementById("cart").style.display="none"}
+function orderText(){
+  var l=["طلب جديد من "+CONFIG.storeName,""],t=0;
+  for(var k in cart){var p=products[k];t+=p.price*cart[k];l.push("- "+p.name+" × "+cart[k]+" ("+priceText(p.price)+")")}
+  l.push("","الاجمالي: "+(t>0?t+" "+CONFIG.currency:"يتحدد"));
+  l.push("الاسم: "+(document.getElementById("cname").value||"-"));
+  l.push("العنوان: "+(document.getElementById("caddr").value||"-"));
+  l.push("الدفع: تحويل على المحفظة، وهبعت صورة التحويل");
+  return l.join("\n");
+}
+function sendOrder(){
+  if(!Object.keys(cart).length){alert("السلة فاضية");return}
+  window.location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(orderText());
+}
+function showMsg(t){var m=document.getElementById("msg");m.textContent=t;m.style.display="block"}
+function init(){
+  document.getElementById("title").textContent=CONFIG.storeName;document.title=CONFIG.storeName;
+  document.getElementById("pay").innerHTML="الدفع بتحويل على محفظة: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")<br>"+esc(CONFIG.shipping)+"<br>ابعتي صورة التحويل في الواتساب بعد الطلب.";
+  products=FALLBACK;render();
+  if(!CONFIG.sheetCsvUrl) return;
+  fetch(CONFIG.sheetCsvUrl).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var p=rowsToProducts(parseCSV(t));
+    if(!p.length)throw 0;
+    products=p;cart={};render();upd();
+  }).catch(function(){showMsg("تعذر تحميل المنتجات، بنعرض قائمة مؤقتة.")});
+}
+init();
+</script>
+</body>
+</html>
