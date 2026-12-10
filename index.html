@@ -165,6 +165,14 @@ main{max-width:1000px;margin:0 auto;padding:0 14px}
   font-size:10px;font-weight:700;border-radius:999px;padding:3px 7px;line-height:1.3;
   display:inline-flex;align-items:center;gap:3px;direction:ltr;unicode-bidi:isolate}
 .pill svg{width:10px;height:10px}
+.play{position:absolute;inset-inline-end:8px;bottom:8px;width:26px;height:26px;border-radius:50%;
+  background:rgba(20,18,16,.62);color:#fff;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.18);pointer-events:none;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.play svg{width:12px;height:12px;display:block;margin-inline-start:1px}
+.thumb.hasEnds .play{bottom:33px}
+/* في العربي عمود الصور كان بيقع تحت بادج الخصم: بنحطه في الناحية التانية */
+html[dir=rtl] .pill{inset-inline-end:auto;inset-inline-start:8px}
 .ends{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);color:var(--sand-ink);
   font-size:10.5px;font-weight:700;line-height:1.3;padding:5px 7px;text-align:center;
   border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -383,6 +391,9 @@ html[data-theme=dark] #fb{background:rgba(0,0,0,.62)}
 #stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0;
   padding:0 10px;touch-action:pan-y}
 #stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:12px}
+#stage video{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:12px;
+  background:#000;margin:auto;outline:none;object-fit:contain}
+#stage video{color-scheme:light}
 #stage .ph{color:rgba(255,255,255,.4);font-size:52px;display:flex}
 #stage .ph svg{width:56px;height:56px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
@@ -786,7 +797,7 @@ var STR={
     fbThanks:"شكراً على رأيك!",fbThanksHint:"بنفتح واتساب عشان تبعت الرسالة. لو مفتحش، اضغطي الزرار اللي تحت وابعتيه بنفسك.",
     fbAgain:"اكتب رأي تاني",fbReview:"قيّم المنتج",fbAbout:"رأيك في:",
     fbHead:"رأي جديد من متجر بسمة",fbProduct:"المنتج",fbRating:"التقييم",fbComment:"الرأي",fbNameLbl:"الاسم",fbWhen:"الوقت",
-    fbStarAria:"التقييم من 5 نجوم",
+    fbStarAria:"التقييم من 5 نجوم",videoLabel:"فيديو المنتج",
     pay:function(){return "الدفع: كاش عند الاستلام أو محفظة موبايل.<br>لو حبيت تحول على المحفظة: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")، وابعت صورة التحويل في الواتساب."}},
   en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",added:"Added ✓",addedTo:"Added to cart:",viewCart:"View cart",shipShort:"Delivery agreed on WhatsApp",cartEmptyHint:"No products in your cart yet. Pick something from the list below.",removeAria:"Remove item",closeAria:"Close cart",checkout:"Checkout",orderNote:"After you send the order, we agree delivery and payment on WhatsApp: cash on delivery or mobile wallet.",unavailable:"Out of stock",askPrice:"Price on request",
     currency:"EGP",emptyCart:"Your cart is empty",total:"Total",order:"Send order on WhatsApp",back:"Back to products",
@@ -815,7 +826,7 @@ var STR={
     fbThanks:"Thank you for your feedback!",fbThanksHint:"We are opening WhatsApp so you can send it. If it did not open, use the button below and send it yourself.",
     fbAgain:"Write another",fbReview:"Review this product",fbAbout:"Your feedback on:",
     fbHead:"New feedback from Basma Store",fbProduct:"Product",fbRating:"Rating",fbComment:"Comment",fbNameLbl:"Name",fbWhen:"Time",
-    fbStarAria:"Rating out of 5 stars",
+    fbStarAria:"Rating out of 5 stars",videoLabel:"Product video",
     pay:function(){return "Payment: cash on delivery or mobile wallet.<br>If you pay by wallet: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")، then send the transfer screenshot on WhatsApp."}}
 };
 function UI(k,a){ var d=STR[I18N.get()]||STR.ar, v=d[k]; if(v===undefined) v=(STR.ar[k]); return (typeof v==="function")?v(a):String(v).replace("{n}",a) }
@@ -941,6 +952,7 @@ var THEME=(function(){
 })();
 
 var products=[], cart={}, activeCat="*", gal={pid:-1,i:0,list:[]};
+var videoDead={};   /* فيديوهات مش بتتحمل: بنرجع للصور بهدوء */
 var searchQ="", trTried={};
 var DEFAULT_CAT="منتجات";
 
@@ -970,6 +982,7 @@ var COLS={
   descAr:["description ar","description_ar","description-ar","desc ar","descriptionarabic","arabic description","الوصف بالعربي","الوصف العربي","الوصف عربي"],
   category:["category","cat","section","القسم","التصنيف","الفئة","النوع"],
   images:["images","image","photos","photo","الصور","الصورة","صور"],
+  video:["video","video url","video_url","video-url","video link","videourl","mp4","فيديو","الفيديو","فديو","فيديو المنتج","رابط الفيديو","لينك الفيديو"],
   available:["available","stock","in stock","متاح","متوفر","المتوفر","الإتاحة","الاتاحة"],
   stock:["stock","qty","quantity","كمية","الكمية","المخزون","عدد القطع"],
   offerEnds:["offer ends","offerends","offer_ends","offer-ends","ends","ينتهي العرض","ينتهى العرض","اخر ميعاد","آخر موعد","نهاية العرض","ينتهي","آخر يوم"]
@@ -1041,6 +1054,18 @@ function splitImages(raw){
       try{ return encodeURI(u) }catch(e){ return u }
     });
 }
+/* فيديو المنتج: رابط mp4 مباشر، واحد بس لكل منتج */
+function videoUrl(raw){
+  var s=String(raw||"").trim().split(/[\s,;]+/)[0];
+  if(!s) return "";
+  if(/^(https?:)?\/\//i.test(s)) return s;
+  if(/^data:video\//i.test(s)) return s;
+  if(/^[\w.\-\/%]+\.(mp4|m4v|webm|ogv|mov)(\?[^\s]*)?$/i.test(s)){
+    var u=s.replace(/^\.?\//,"");
+    try{ return encodeURI(u) }catch(e){ return u }
+  }
+  return "";
+}
 function rowsToProducts(rows){
   if(rows.length<2) return [];
   var h=rows[0].map(normHeader), ix=colIndex(h), out=[], i, name;
@@ -1056,6 +1081,7 @@ function rowsToProducts(rows){
       description:cell(rows[i],ix.description),
       category:cell(rows[i],ix.category)||DEFAULT_CAT,
       images:splitImages(cell(rows[i],ix.images)),
+      video:videoUrl(cell(rows[i],ix.video)),
       available:isAvailable(cell(rows[i],ix.available)),
       ends:parseOfferEnd(cell(rows[i],ix.offerEnds)),
       stock:parseStock(cell(rows[i],ix.stock)),
@@ -1075,6 +1101,7 @@ function esc(s){
 var PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.4 12 3 3 8.4v7.2L12 21l9-5.4V8.4Z"/><path d="m3 8.4 9 5.4 9-5.4M12 13.8V21"/></svg>';
 var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3 1.9"/></svg>';
 var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h3.2L7.6 6h8.8l1.4 2.5H21V20H3z"/><circle cx="12" cy="13.5" r="3.1"/></svg>';
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2a1 1 0 0 1 1.52-.85l8.2 5.3a1 1 0 0 1 0 1.7l-8.2 5.3a1 1 0 0 1-1.52-.85z"/></svg>';
 var SEARCHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
 
 function fmtMoney(v){
@@ -1164,11 +1191,13 @@ function cardHTML(p){
   var av=inStock(p), et=endsText(p), st=stockText(p), thumb;
   var tag=hasOld(p)?'<span class="tag">'+offBadge(p)+'</span>':'';
   var strip=et?'<div class="ends">'+CLOCK+esc(et)+'</div>':'';
+  var vb=(p.video&&!videoDead[p.id])?'<span class="play" aria-hidden="true">'+PLAY+'</span>':'';
+  var tc='thumb'+(strip?' hasEnds':'');
   if(p.images.length){
-    thumb='<div class="thumb"><img src="'+esc(p.images[0])+'" alt="'+esc(p.name)+'" loading="lazy" onerror="imgFail(this)">'
-      +(p.images.length>1?'<span class="pill">'+CAM+p.images.length+'</span>':'')+tag+strip+'</div>';
+    thumb='<div class="'+tc+'"><img src="'+esc(p.images[0])+'" alt="'+esc(p.name)+'" loading="lazy" onerror="imgFail(this)">'
+      +(p.images.length>1?'<span class="pill">'+CAM+p.images.length+'</span>':'')+tag+strip+vb+'</div>';
   } else {
-    thumb='<div class="thumb"><span class="ph">'+PH+'</span>'+tag+strip+'</div>';
+    thumb='<div class="'+tc+'"><span class="ph">'+PH+'</span>'+tag+strip+vb+'</div>';
   }
   return '<div class="card'+(av?"":" off")+'" data-id="'+p.id+'" role="button" tabindex="0">'+thumb+
     '<div class="b"><h3>'+esc(nameOf(p))+'</h3><p>'+esc(descOf(p))+'</p>'+
@@ -1232,9 +1261,17 @@ function paintGalMeta(p){
   var b=document.getElementById("galAdd");
   b.disabled=!inStock(p); b.textContent=inStock(p)?UI("add"):UI("unavailable");
 }
+/* الفيديو الأول (لو موجود) وبعده الصور بنفس ترتيب المعرض القديم */
+function galList(p){
+  var L=[],i;
+  if(p&&p.video&&!videoDead[p.id]) L.push({t:"v",src:p.video});
+  if(p&&p.images) for(i=0;i<p.images.length;i++) L.push({t:"i",src:p.images[i]});
+  if(!L.length) L.push({t:"i",src:""});
+  return L;
+}
 function openGallery(id){
   var p=byId(id); if(!p) return;
-  gal.pid=id; gal.i=0; gal.list=p.images.length?p.images:[""];
+  gal.pid=id; gal.i=0; gal.list=galList(p);
   paintGalMeta(p);
   var b=document.getElementById("galAdd"); b.dataset.add=p.id;
   paintAddBtns(p.id);
@@ -1244,12 +1281,28 @@ function openGallery(id){
 }
 function refreshGallery(){ var p=byId(gal.pid); if(!p) return; paintGalMeta(p); paintAddBtns(p.id) }
 function paint(){
-  var st=document.getElementById("stage"), p=byId(gal.pid), src=gal.list[gal.i], old;
-  old=st.querySelector("img"); if(old) old.remove();
-  old=st.querySelector(".ph"); if(old) old.remove();
-  if(src){
+  var st=document.getElementById("stage"), p=byId(gal.pid), it=gal.list[gal.i], i, els;
+  els=st.querySelectorAll("img,video,.ph");
+  for(i=0;i<els.length;i++){
+    if(els[i].tagName==="VIDEO"){ try{ els[i].pause() }catch(e){} }
+    els[i].remove();
+  }
+  if(it&&it.t==="v"){
+    var vd=document.createElement("video");
+    vd.controls=true; vd.playsInline=true; vd.preload="metadata";
+    vd.setAttribute("playsinline",""); vd.setAttribute("webkit-playsinline","");
+    if(p&&p.images&&p.images.length) vd.poster=p.images[0];
+    vd.setAttribute("aria-label",UI("videoLabel"));
+    /* نسبة الفيديو الحقيقية: من غيرها المتصفح بياخد نسبة الـ poster ويسيب فراغ أسود */
+    vd.addEventListener("loadedmetadata",function(){
+      if(vd.videoWidth&&vd.videoHeight) vd.style.aspectRatio=vd.videoWidth+" / "+vd.videoHeight;
+    });
+    vd.onerror=function(){ videoFail(gal.pid) };
+    vd.src=it.src;
+    st.appendChild(vd);
+  } else if(it&&it.src){
     var im=document.createElement("img");
-    im.alt=p?p.name:""; im.onerror=function(){ imgFail(im) }; im.src=src;
+    im.alt=p?p.name:""; im.onerror=function(){ imgFail(im) }; im.src=it.src;
     st.appendChild(im);
   } else {
     var ph=document.createElement("span"); ph.className="ph"; ph.innerHTML=PH; st.appendChild(ph);
@@ -1261,6 +1314,18 @@ function paint(){
   document.getElementById("prev").disabled=gal.i<=0||gal.list.length<2;
   document.getElementById("next").disabled=gal.i>=gal.list.length-1||gal.list.length<2;
 }
+/* الفيديو مش بيتحمل: نشيله من المعرض ومن الكارت من غير أي رسالة */
+function videoFail(pid){
+  var p=byId(pid); if(!p||videoDead[p.id]) return;
+  videoDead[p.id]=1; p.video="";
+  if(gal.pid===p.id&&document.getElementById("gal").classList.contains("open")){
+    gal.list=galList(p);
+    if(gal.i>=gal.list.length) gal.i=gal.list.length-1;
+    if(gal.i<0) gal.i=0;
+    paint();
+  }
+  render();
+}
 function galGo(d){
   var n=gal.i+d;
   if(n<0||n>=gal.list.length) return;
@@ -1270,6 +1335,7 @@ function closeGallery(){
   document.getElementById("gal").classList.remove("open");
   document.body.style.overflow="";
   var st=document.getElementById("stage");
+  var vd=st.querySelector("video"); if(vd){ try{ vd.pause() }catch(e){} vd.remove() }
   var im=st.querySelector("img"); if(im) im.remove();
   var ph=st.querySelector(".ph"); if(ph) ph.remove();
 }
@@ -1477,7 +1543,7 @@ function load(){
       else showMsg(UI("noNames"),true,true);
       return;
     }
-    products=p; cart={}; activeCat="*"; searchQ="";
+    products=p; cart={}; activeCat="*"; searchQ=""; videoDead={};
     var qi=document.getElementById("q"); if(qi) qi.value="";
     render(); upd(); hideMsg(); offerSig();
   }).catch(function(){
