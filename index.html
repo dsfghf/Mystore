@@ -29,7 +29,7 @@ section h2{font-size:16px;margin:14px 2px 8px;display:flex;align-items:center;ga
 section h2 span{font-size:12px;font-weight:400;color:#6b7280;background:#e8ebf0;border-radius:999px;padding:2px 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}#chips,main{max-width:1000px;margin-left:auto;margin-right:auto}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}#searchWrap,#chips,main,#info{max-width:1000px;margin-left:auto;margin-right:auto}}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #0001;display:flex;flex-direction:column;cursor:pointer}
 .card.off{opacity:.6}
 .thumb{position:relative;width:100%;aspect-ratio:1/1;background:#eceef3;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -75,6 +75,27 @@ input,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd0d8;bor
 #close{background:none;border:0;font-size:14px;color:#6b7280;margin-top:10px;width:100%;font-family:inherit;padding:8px}
 footer{text-align:center;color:#9aa0aa;font-size:12px;padding:24px 12px 30px}
 
+.price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price-row>span{flex:0 0 auto;white-space:nowrap}
+.old{color:#9aa0aa;font-size:14px;font-weight:600}
+.old s{text-decoration:line-through;text-decoration-thickness:1.5px}
+.badge{background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap;unicode-bidi:isolate}
+.tag{position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;box-shadow:0 1px 4px #0003;unicode-bidi:isolate}
+#info{padding:0 12px;margin:16px 0 0}
+#info .box{background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px #0001}
+#info .ln{display:flex;gap:8px;font-size:14px;line-height:1.7}
+#info .ln:before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#1d4ed8;margin-top:9px}
+#info .ln+.ln{margin-top:8px;padding-top:8px;border-top:1px dashed #e6e9ef}
+#searchWrap{display:flex;align-items:center;gap:8px;padding:10px 12px 0;position:relative}
+#q{flex:1;min-width:0;margin:0;padding:10px 40px 10px 13px;border:1px solid #d8dbe2;border-radius:999px;background:#fff;font-size:14px;font-family:inherit}
+html[dir=rtl] #q{padding:10px 13px 10px 40px}
+#q:focus{outline:2px solid #1d4ed855;border-color:#1d4ed8}
+#qClear{position:absolute;top:50%;transform:translateY(-50%);right:22px;width:26px;height:26px;border-radius:50%;border:0;background:#e8ebf0;color:#1c1f24;font-size:13px;line-height:1;font-family:inherit;display:none}
+html[dir=rtl] #qClear{right:auto;left:22px}
+#qClear.on{display:block}
+.empty{background:#fff;border-radius:14px;padding:20px 14px;text-align:center;font-size:14px;color:#6b7280;margin:10px 0 0;box-shadow:0 1px 3px #0001}
+.empty b{display:block;color:#1c1f24;font-size:15px;font-weight:700;margin-bottom:10px}
+.empty button{background:#eef3ff;color:#1d4ed8;border:0;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;font-family:inherit}
 .hact{display:flex;align-items:center;gap:8px}
 #langBtn{background:#ffffff2e;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;font-family:inherit;white-space:nowrap}
 #langBtn:active{background:#ffffff45}
@@ -90,8 +111,13 @@ html[dir=ltr] #next{left:auto;right:6px}
 <header><h1 id="title">متجري</h1><div class="hact"><button id="langBtn" type="button" aria-label="Language">العربية</button><button id="cartBtn" type="button"><span id="cartLbl">السلة</span> (<span id="cnt">0</span>)</button></div></header>
 <div id="msg"></div>
 <div id="note"></div>
+<div id="searchWrap"><input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search products"><button id="qClear" type="button" aria-label="Clear search">✕</button></div>
 <div id="chips"></div>
 <main id="sections"></main>
+<section id="info"><div class="box">
+  <div class="ln"><span id="shipTxt">الشحن بيتفق عليه على واتساب حسب مكانك</span></div>
+  <div class="ln"><span id="payTxt">الدفع: كاش عند الاستلام أو محفظة موبايل</span></div>
+</div></section>
 <footer id="foot">الطلب بيتم عن طريق واتساب</footer>
 <div id="tr"></div>
 
@@ -147,8 +173,13 @@ var STR={
     netErr:"مش قادرين نحمّل المنتجات دلوقتي. اتأكدي من اتصال النت وجربي تاني.",
     one:"منتج واحد",two:"منتجين",many:"{n} منتجات",agreed:"يتحدد في الواتساب",
     orderNew:"طلب جديد من ",orderTotal:"الاجمالي",orderName:"الاسم",orderAddr:"العنوان",defCat:"منتجات",
-    orderPay:"الدفع: تحويل على المحفظة، وهبعت صورة التحويل",
-    pay:function(){return "الدفع بتحويل على محفظة: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")<br>"+esc(CONFIG.shipping)+"<br>ابعتي صورة التحويل في الواتساب بعد الطلب."}},
+    orderShip:"الشحن بيتفق عليه على الواتساب حسب مكانك",
+    orderPay:"الدفع: كاش عند الاستلام أو محفظة موبايل (رقم المحفظة: "+CONFIG.walletNumber+")",
+    off:function(n){return "خصم <bdi dir=\"ltr\">"+n+"%</bdi>"},
+    ship:"الشحن بيتفق عليه على واتساب حسب مكانك",
+    payLine:"الدفع: كاش عند الاستلام أو محفظة موبايل",
+    searchPh:"ابحث عن منتج",noRes:"مفيش منتج بالاسم ده",clearSearch:"امسح البحث",clearAria:"امسح البحث",
+    pay:function(){return "الدفع: كاش عند الاستلام أو محفظة موبايل.<br>لو حبيتي تحولي على المحفظة: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")<br>"+esc(UI("ship"))+"<br>ابعتي صورة التحويل في الواتساب بعد الطلب."}},
   en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",unavailable:"Out of stock",askPrice:"Price on request",
     currency:"EGP",emptyCart:"Your cart is empty",total:"Total",order:"Order on WhatsApp",back:"Back to products",
     namePh:"Your name",addrPh:"Your address",foot:"Orders are placed on WhatsApp",lang:"العربية",
@@ -159,8 +190,13 @@ var STR={
     netErr:"Could not load the products. Check your internet and try again.",
     one:"1 product",two:"2 products",many:"{n} products",agreed:"to be agreed",
     orderNew:"New order from ",orderTotal:"Total",orderName:"Name",orderAddr:"Address",defCat:"Products",
-    orderPay:"Payment: wallet transfer, I will send the transfer screenshot",
-    pay:function(){return "Pay by wallet transfer: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")<br>"+esc(CONFIG.shipping)+"<br>Send the transfer screenshot on WhatsApp after ordering."}}
+    orderShip:"Delivery is arranged on WhatsApp depending on your location",
+    orderPay:"Payment: cash on delivery or mobile wallet (wallet number: "+CONFIG.walletNumber+")",
+    off:function(n){return "<bdi dir=\"ltr\">"+n+"% off</bdi>"},
+    ship:"Delivery is arranged on WhatsApp depending on your location",
+    payLine:"Payment: cash on delivery or mobile wallet",
+    searchPh:"Search products",noRes:"No products match your search",clearSearch:"Clear search",clearAria:"Clear search",
+    pay:function(){return "Payment: cash on delivery or mobile wallet.<br>If you pay by wallet: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")<br>"+esc(UI("ship"))+"<br>Send the transfer screenshot on WhatsApp after ordering."}}
 };
 function UI(k,a){ var d=STR[I18N.get()]||STR.ar, v=d[k]; if(v===undefined) v=(STR.ar[k]); return (typeof v==="function")?v(a):String(v).replace("{n}",a) }
 
@@ -242,6 +278,7 @@ var I18N=(function(){
 
 
 var products=[], cart={}, activeCat="*", gal={pid:-1,i:0,list:[]};
+var searchQ="", trTried={};
 var DEFAULT_CAT="منتجات";
 
 /* ---------- CSV ---------- */
@@ -264,6 +301,7 @@ function normHeader(s){ return String(s||"").replace(/^\uFEFF/,"").replace(/\s+/
 var COLS={
   name:["name","product","product name","الاسم","اسم المنتج","المنتج","اسم"],
   price:["price","السعر","سعر","الثمن"],
+  oldPrice:["old price","oldprice","old_price","old-price","سعر قديم","السعر القديم","السعر قبل الخصم"],
   description:["description","desc","details","الوصف","وصف","التفاصيل"],
   category:["category","cat","section","القسم","التصنيف","الفئة","النوع"],
   images:["images","image","photos","photo","الصور","الصورة","صور"],
@@ -321,6 +359,7 @@ function rowsToProducts(rows){
       id:out.length,
       name:name,
       price:parsePrice(cell(rows[i],ix.price)),
+      oldPrice:parsePrice(cell(rows[i],ix.oldPrice)),
       description:cell(rows[i],ix.description),
       category:cell(rows[i],ix.category)||DEFAULT_CAT,
       images:splitImages(cell(rows[i],ix.images)),
@@ -346,6 +385,15 @@ function fmtMoney(v){
   return p.join(".");
 }
 function priceText(p){ return p>0 ? fmtMoney(p)+" "+UI("currency") : UI("askPrice") }
+function hasOld(p){ return !!(p && p.price>0 && p.oldPrice>p.price) }
+function offPct(p){ var v=Math.round((1-p.price/p.oldPrice)*100); return v<1?1:(v>99?99:v) }
+function offBadge(p){ return UI("off",offPct(p)) }
+function priceBlock(p,cls){
+  var c=(cls===undefined)?"price":cls;
+  var s='<span class="'+c+'">'+priceText(p.price)+'</span>';
+  if(hasOld(p)) s+=' <span class="old"><s>'+fmtMoney(p.oldPrice)+'</s> '+UI("currency")+'</span>';
+  return s;
+}
 function byId(id){ for(var i=0;i<products.length;i++){ if(products[i].id===id) return products[i] } return null }
 function imgFail(img){
   var box=img.parentNode; if(!box) return;
@@ -355,24 +403,55 @@ function imgFail(img){
 }
 
 /* ---------- عرض ---------- */
+function normTxt(s){
+  return String(s==null?"":s).replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+    .replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
+    .replace(/\s+/g," ").trim().toLowerCase();
+}
+function hay(p){
+  var a=[p.name,p.description,p.category,catLabel(p.category),
+    I18N.txIn(p.name,"ar"),I18N.txIn(p.name,"en"),
+    I18N.txIn(p.description,"ar"),I18N.txIn(p.description,"en"),
+    I18N.txIn(p.category,"ar"),I18N.txIn(p.category,"en")];
+  return normTxt(a.join(" "));
+}
+function matchQ(p,q){ return !q || hay(p).indexOf(q)>-1 }
+function paintQ(){ var b=document.getElementById("qClear"); if(b) b.className=searchQ?"on":"" }
+function emptyHTML(){
+  return '<section><div class="empty"><b>'+esc(UI("noRes"))+'</b><button type="button" id="emptyClear">'+esc(UI("clearSearch"))+'</button></div></section>';
+}
+function clearSearch(){
+  searchQ=""; var e=document.getElementById("q"); if(e){ e.value=""; e.focus() }
+  paintQ(); render();
+}
+function onSearch(){
+  render();
+  var s=String(searchQ||""); if(!s) return;
+  var need=/[\u0600-\u06FF]/.test(s)?"ar":"en";
+  if(need===I18N.get()||trTried[need]) return;
+  trTried[need]=1;
+  I18N.ensure(allTexts(),need,function(got){ if(got>0) render() });
+}
 function cardHTML(p){
-  var thumb;
+  var thumb, tag=hasOld(p)?'<span class="tag">'+offBadge(p)+'</span>':'';
   if(p.images.length){
     thumb='<div class="thumb"><img src="'+esc(p.images[0])+'" alt="'+esc(p.name)+'" loading="lazy" onerror="imgFail(this)">'
-      +(p.images.length>1?'<span class="pill">📷 '+p.images.length+'</span>':'')+'</div>';
+      +(p.images.length>1?'<span class="pill">📷 '+p.images.length+'</span>':'')+tag+'</div>';
   } else {
-    thumb='<div class="thumb"><span class="ph">📦</span></div>';
+    thumb='<div class="thumb"><span class="ph">📦</span>'+tag+'</div>';
   }
   return '<div class="card'+(p.available?"":" off")+'" data-id="'+p.id+'" role="button" tabindex="0">'+thumb+
     '<div class="b"><h3>'+esc(I18N.tx(p.name))+'</h3><p>'+esc(I18N.tx(p.description))+'</p>'+
-    '<div class="price">'+priceText(p.price)+'</div>'+
+    '<div class="price-row">'+priceBlock(p)+'</div>'+
     '<button class="add" data-add="'+p.id+'"'+(p.available?"":" disabled")+'>'+(p.available?UI("add"):UI("unavailable"))+'</button></div></div>';
 }
 function countText(n){ return n===1?UI("one"):(n===2?UI("two"):UI("many",n)) }
 function render(){
-  var cats=[],map={},i,p,c;
+  var cats=[],map={},i,p,c,matched=0,q=normTxt(searchQ);
   for(i=0;i<products.length;i++){
     p=products[i];
+    if(!matchQ(p,q)) continue;
+    matched++;
     if(!map[p.category]){ map[p.category]=[]; cats.push(p.category) }
     map[p.category].push(p);
   }
@@ -389,7 +468,9 @@ function render(){
     html+='<section><h2>'+esc(catLabel(c))+' <span>'+countText(map[c].length)+'</span></h2><div class="grid">'+
       map[c].map(cardHTML).join("")+'</div></section>';
   }
+  if(products.length&&!matched) html=emptyHTML();
   document.getElementById("sections").innerHTML=html;
+  paintQ();
   ensureTexts();
 }
 function catLabel(c){ return c===DEFAULT_CAT ? UI("defCat") : I18N.tx(c) }
@@ -404,7 +485,7 @@ function openGallery(id){
   gal.pid=id; gal.i=0; gal.list=p.images.length?p.images:[""];
   document.getElementById("galName").textContent=I18N.tx(p.name);
   document.getElementById("galDesc").textContent=I18N.tx(p.description)||"";
-  document.getElementById("galPrice").textContent=priceText(p.price);
+  document.getElementById("galPrice").innerHTML=priceBlock(p,"")+(hasOld(p)?' <span class="badge">'+offBadge(p)+'</span>':'');
   var b=document.getElementById("galAdd");
   b.disabled=!p.available; b.textContent=p.available?UI("add"):UI("unavailable"); b.dataset.add=p.id;
   document.getElementById("gal").classList.add("open");
@@ -415,7 +496,7 @@ function refreshGallery(){
   var p=byId(gal.pid); if(!p) return;
   document.getElementById("galName").textContent=I18N.tx(p.name);
   document.getElementById("galDesc").textContent=I18N.tx(p.description)||"";
-  document.getElementById("galPrice").textContent=priceText(p.price);
+  document.getElementById("galPrice").innerHTML=priceBlock(p,"")+(hasOld(p)?' <span class="badge">'+offBadge(p)+'</span>':'');
   var b=document.getElementById("galAdd"); b.disabled=!p.available; b.textContent=p.available?UI("add"):UI("unavailable");
 }
 function paint(){
@@ -478,9 +559,10 @@ function orderText(){
     l.push("- "+I18N.txIn(p.name,"ar")+" × "+cart[k]+" ("+pt+")");
   }
   l.push("","الاجمالي: "+(t>0?fmtMoney(t)+" "+A.currency:A.agreed));
+  l.push(A.orderShip);
+  l.push(A.orderPay);
   l.push("الاسم: "+(document.getElementById("cname").value||"-"));
   l.push("العنوان: "+(document.getElementById("caddr").value||"-"));
-  l.push(A.orderPay);
   return l.join("\n");
 }
 function sendOrder(){
@@ -521,7 +603,9 @@ function load(){
       else showMsg(UI("noNames"),true,true);
       return;
     }
-    products=p; cart={}; activeCat="*"; render(); upd(); hideMsg();
+    products=p; cart={}; activeCat="*"; searchQ="";
+    var qi=document.getElementById("q"); if(qi) qi.value="";
+    render(); upd(); hideMsg();
   }).catch(function(){
     products=[]; cart={}; render(); upd();
     showMsg(UI("netErr"),true,true);
@@ -529,11 +613,17 @@ function load(){
 }
 
 /* ---------- الأحداث ---------- */
+document.getElementById("q").addEventListener("input",function(){ searchQ=this.value; paintQ(); onSearch() });
+document.getElementById("q").addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ e.preventDefault(); clearSearch() }
+});
+document.getElementById("qClear").addEventListener("click",function(){ clearSearch() });
 document.getElementById("chips").addEventListener("click",function(e){
   var b=e.target.closest("[data-cat]"); if(!b) return;
   setCat(b.getAttribute("data-cat"));
 });
 document.getElementById("sections").addEventListener("click",function(e){
+  if(e.target.closest("#emptyClear")){ clearSearch(); return }
   var a=e.target.closest("[data-add]");
   if(a){ e.stopPropagation(); if(!a.disabled) addToCart(parseInt(a.getAttribute("data-add"),10)); return }
   var c=e.target.closest(".card");
@@ -589,6 +679,11 @@ function applyLabels(){
   document.getElementById("order").textContent=UI("order");
   document.getElementById("close").textContent=UI("back");
   document.getElementById("foot").textContent=UI("foot");
+  document.getElementById("shipTxt").textContent=UI("ship");
+  document.getElementById("payTxt").textContent=UI("payLine");
+  document.getElementById("q").placeholder=UI("searchPh");
+  document.getElementById("qClear").setAttribute("aria-label",UI("clearAria"));
+  paintQ();
   document.getElementById("cname").placeholder=UI("namePh");
   document.getElementById("caddr").placeholder=UI("addrPh");
   document.getElementById("pay").innerHTML=UI("pay");
