@@ -507,6 +507,229 @@ html[data-theme=dark] #fb{background:rgba(0,0,0,.62)}
 </div></div>
 <script>
 /* ==================================================================
+   قاموس الترجمة — GLOSSARY
+   ==================================================================
+   ليه القاموس ده؟
+   الترجمة الآلية بتترجم الكلام لوحدها من غير ما تعرف إحنا بنبيع إيه،
+   فبتطلع "Foundation" = "مؤسسة" (شركة/منظمة) بدل "كريم أساس".
+   القاموس بيشتغل قبل الترجمة (لو الكلمة معروفة بياخدها منه على طول
+   ومبيبعتهاش للترجمة) وبعدها (لو الترجمة رجّعت معنى غلط معروف بيصلّحه).
+
+   إزاي تضيفي كلمة؟ كل حاجة في البلوك ده تحت، ومفيش داعي تلمسي أي كود:
+     terms:  [ "الكلمة بالإنجليزي" , "المعنى بالعربي" , "صيغ تانية بالعربي (اختياري بينهم |)" ]
+     wrong:  [ "الكلمة بالإنجليزي" , "الترجمة الغلط اللي بترجع" , "الترجمة الصح" ]
+   ================================================================== */
+var GLOSSARY = {
+  version: "2026-12-10",
+  terms: [
+    /* ---------- مكياج ---------- */
+    ["foundation","كريم أساس","كريم الاساس|كريم الأساس|فاونديشن|كريم أساس سائل"],
+    ["concealer","كونسيلر","خافي العيوب|خافي عيوب|كونسيلر للوجه"],
+    ["mascara","ماسكارا","مسكرة|ماسكارا للرموش"],
+    ["lipstick","أحمر شفاه","احمر شفاه|روج|أحمر شفايف"],
+    ["lip gloss","ملمع شفاه","لمعان الشفاه|جلوس شفاه"],
+    ["lip balm","بلسم شفاه","مرطب شفاه|بلسم للشفايف"],
+    ["blush","أحمر خدود","بلاشر|احمر خدود|بلاش"],
+    ["highlighter","هايلايتر","هايلايت|مضيء للوجه"],
+    ["primer","برايمر","برايمر مكياج|قاعدة مكياج"],
+    ["setting spray","سبراي تثبيت المكياج","سبراي تثبيت|بخاخ تثبيت المكياج"],
+    ["serum","سيروم","سيروم للوجه|سيروم للبشرة"],
+    ["toner","تونر","تونر للوجه"],
+    ["cleanser","غسول","منظف للوجه|غسول للوجه"],
+    ["face wash","غسول وجه","غسول الوجه|غسول للوجه"],
+    ["moisturiser","مرطب","مرطب للبشرة|كريم مرطب"],
+    ["moisturizer","مرطب","مرطب للبشرة|كريم مرطب"],
+    ["sunscreen","واقي شمس","واقي الشمس|صن بلوك|كريم واقي من الشمس"],
+    ["shampoo","شامبو","شامبو للشعر"],
+    ["conditioner","بلسم شعر","بلسم للشعر|بلسم"],
+    ["hair oil","زيت شعر","زيت للشعر|زيت الشعر"],
+    ["hair mask","ماسك شعر","ماسك للشعر|حمام كريم"],
+    ["body lotion","لوشن جسم","لوشن للجسم|كريم جسم"],
+    ["perfume","عطر","برفان|عطور"],
+    ["brush","فرشاة","فرش"],
+    ["brush set","طقم فرش","طقم فرش مكياج|مجموعة فرش"],
+    ["makeup brush","فرشاة مكياج","فرش مكياج"],
+    ["sponge","إسفنجة","اسفنجة|إسفنج"],
+    ["beauty blender","إسفنجة مكياج","بلندر مكياج|بلندر"],
+    ["palette","باليت","باليت ألوان|لوحة ألوان مكياج"],
+    ["eyeliner","آيلاينر","محدد عيون|آيلاينر للعين"],
+    ["kohl","كحل","كحل عيون|كحل للعين"],
+    ["powder","بودرة","بودرة وجه|بودرة مضغوطة"],
+    ["wipes","مناديل مبللة","مناديل مكياج|وايبس|مناديل إزالة المكياج"],
+    ["nail polish","طلاء أظافر","منيكير|مناكير|طلاء الأظافر"],
+    ["mirror","مرآة","مرايا|مراية"],
+    ["tweezers","ملقاط","ملقط حواجب|ملقاط حواجب"],
+    ["makeup","مكياج","ميك اب|مستحضرات تجميل"],
+    ["skincare","العناية بالبشرة","سكين كير|العناية بالبشره"],
+    ["beauty","جمال","تجميل"],
+
+    /* ---------- كتب وأدوات مكتبية ---------- */
+    ["book","كتاب","كتب"],
+    ["books","كتب","كتاب"],
+    ["notebook","دفتر","كشكول|نوتبوك|دفتر ملاحظات"],
+    ["pen","قلم","أقلام|قلم جاف"],
+    ["pencil","قلم رصاص","أقلام رصاص"],
+    ["highlighter pen","قلم تحديد","ماركر|قلم ماركر|قلم فسفوري"],
+    ["bookmark","فاصل كتاب","علامة كتاب|فاصل كتب"],
+    ["stationery","أدوات مكتبية","قرطاسية|أدوات مدرسية"],
+    ["novel","رواية","روايات"],
+
+    /* ---------- إكسسوارات ---------- */
+    ["necklace","سلسلة","عقد|قلادة|سلسله"],
+    ["gold necklace","سلسلة ذهبية","عقد ذهبي|قلادة ذهبية"],
+    ["silver necklace","سلسلة فضية","عقد فضي|قلادة فضية"],
+    ["bracelet","إسورة","اسورة|غويشة|سوار"],
+    ["ring","خاتم","خاتم إصبع|خواتم"],
+    ["earrings","حلق","أقراط|أقراط أذن|حلقان"],
+    ["watch","ساعة","ساعة يد|ساعات"],
+    ["bag","شنطة","حقيبة|شنط"],
+    ["handbag","شنطة يد","حقيبة يد|شنطة كتف"],
+    ["wallet","محفظة","بورتفوي|محفظه"],
+    ["sunglasses","نظارة شمسية","نضارة شمس|نظارات شمسية|نظارة شمس"],
+    ["scarf","طرحة","إيشارب|ايشارب|وشاح"],
+    ["hair clip","بكلة شعر","مشبك شعر|بكلات|كلبسات شعر"],
+    ["keychain","ميدالية مفاتيح","سلسلة مفاتيح|ميداليه مفاتيح"],
+    ["accessories","إكسسوارات","اكسسوارات|إكسسوار"],
+
+    /* ---------- كلمات المتجر نفسها ---------- */
+    ["add to cart","أضف للسلة","ضيفي للسلة|أضيفي للسلة"],
+    ["cart","السلة","سلة|عربة"],
+    ["checkout","أكمل الطلب","إتمام الطلب|اتمام الطلب"],
+    ["total","الإجمالي","الاجمالي|المجموع"],
+    ["search products","ابحث عن منتج","ابحثي عن منتج"],
+    ["out of stock","غير متاح","خلص من المخزن|نفد"],
+    ["price on request","السعر عند السؤال","السعر عند الطلب"],
+    ["delivery","التوصيل","الشحن|التوصيل والشحن"],
+    ["payment","الدفع","الدفع عند الاستلام"],
+    ["feedback","رأيك يهمنا","الرأي|تقييم"],
+    ["dark mode","الوضع الليلي","الوضع الليلى"],
+    ["light mode","الوضع النهاري","الوضع النهارى"],
+    ["products","منتجات","المنتجات|منتج"],
+    ["all","الكل","كل المنتجات"],
+    ["sale","خصم","عرض|تخفيضات"],
+    ["new","جديد","وصل حديثاً"],
+    ["gift","هدية","هدايا"]
+  ],
+  /* الترجمة الآلية بترجع المعنى الغلط ده — بنستبدله بالصح */
+  wrong: [
+    ["foundation","مؤسسة","كريم أساس"],
+    ["foundation","مؤسسه","كريم أساس"],
+    ["foundation","مؤسسة خيرية","كريم أساس"],
+    ["foundation","أساس المبنى","كريم أساس"],
+    ["primer","تمهيدي","برايمر"],
+    ["primer","كتاب تمهيدي","برايمر"],
+    ["primer","طبقة أولية","برايمر"],
+    ["toner","حبر","تونر"],
+    ["toner","حبر الطابعة","تونر"],
+    ["serum","مصل","سيروم"],
+    ["serum","مصل الدم","سيروم"],
+    ["conditioner","مكيف","بلسم شعر"],
+    ["conditioner","مكيف الهواء","بلسم شعر"],
+    ["blender","خلاط","إسفنجة مكياج"],
+    ["beauty blender","خلاط","إسفنجة مكياج"],
+    ["pen","حظيرة","قلم"],
+    ["book","حجز","كتاب"],
+    ["bookmark","إشارة مرجعية","فاصل كتاب"],
+    ["watch","مشاهدة","ساعة"],
+    ["watch","راقب","ساعة"],
+    ["ring","حلقة","خاتم"],
+    ["ring","رن","خاتم"],
+    ["blush","احمرار","أحمر خدود"],
+    ["blush","خجل","أحمر خدود"],
+    ["powder","مسحوق","بودرة"],
+    ["powder","بارود","بودرة"],
+    ["wipes","مسح","مناديل مبللة"],
+    ["mask","قناع","ماسك"],
+    ["hair mask","قناع الشعر","ماسك شعر"],
+    ["cleanser","منظف","غسول"],
+    ["cleanser","منظف أرضيات","غسول"],
+    ["sponge","إسفنج","إسفنجة"],
+    ["sponge","حيوان إسفنجي","إسفنجة"],
+    ["foundation brush","فرشاة مؤسسة","فرشاة كريم أساس"]
+  ]
+};
+/* ================== نهاية بيانات القاموس — الكود اللي تحت مش محتاج تعديل ================== */
+
+/* محرّك القاموس: بحث قبل الترجمة + تصحيح بعد الترجمة */
+var GLOSS = (function(){
+  var T=(GLOSSARY.terms||[]), W=(GLOSSARY.wrong||[]);
+  var ARX=/[\u0600-\u06FF]/;
+  var en2ar={}, ar2en={}, i, k, row, alts;
+
+  function norm(s){
+    return String(s==null?"":s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[\u0623\u0625\u0622]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A")
+      .replace(/\u0629/g,"\u0647")
+      .replace(/\s+/g," ").trim().toLowerCase();
+  }
+  for(i=0;i<T.length;i++){
+    row=T[i]; if(!row||!row[0]||!row[1]) continue;
+    en2ar[norm(row[0])]=row[1];
+    ar2en[norm(row[1])]=row[0];
+    alts=row[2]?String(row[2]).split("|"):[];
+    for(k=0;k<alts.length;k++){ if(alts[k]&&alts[k].trim()) ar2en[norm(alts[k])]=row[0] }
+  }
+
+  /* الكلمة لو معروفة في القاموس بترجع على طول، ومش بتتبعت للترجمة الآلية */
+  function lookup(t,target){
+    var s=String(t==null?"":t).trim();
+    if(!s) return null;
+    s=s.replace(/[\s.!،,؟?؛;:]+$/,"").trim();
+    if(!s) return null;
+    if(ARX.test(s)) return (target==="en") ? (ar2en[norm(s)]||null) : null;
+    return (target==="ar") ? (en2ar[norm(s)]||null) : null;
+  }
+
+  /* نمط عربي مرن: بيتجاهل التشكيل والتطويل وبيعامل (أ إ آ = ا) و(ة = ه) و(ى = ي) */
+  function arPat(p){
+    var s=String(p==null?"":p).replace(/[\u064B-\u0652\u0670\u0640]/g,"").trim(), out="", i, c;
+    for(i=0;i<s.length;i++){
+      c=s.charAt(i);
+      if(c===" "||c==="\u00A0"){ out+="[\\s\\u00A0]+"; continue }
+      if(c==="\u0627") out+="[\\u0627\\u0623\\u0625\\u0622]";
+      else if(c==="\u0647") out+="[\\u0647\\u0629]";
+      else if(c==="\u064A") out+="[\\u064A\\u0649]";
+      else out+=c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      out+="[\\u064B-\\u0652\\u0670\\u0640]*";
+    }
+    return out;
+  }
+  function hasAr(text,p){
+    try{ return new RegExp("(^|[^\\u0600-\\u06FF])"+arPat(p)+"($|[^\\u0600-\\u06FF])").test(text) }
+    catch(e){ return text.indexOf(p)>-1 }
+  }
+  function repAr(text,bad,good){
+    try{
+      return text.replace(new RegExp("(^|[^\\u0600-\\u06FF])("+arPat(bad)+")($|[^\\u0600-\\u06FF])","g"),
+        function(m,a,b,c){ return a+good+c });
+    }catch(e){ return text.split(bad).join(good) }
+  }
+  function hasEn(text,term){
+    try{ return new RegExp("(^|[^A-Za-z])"+String(term).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(s|es)?($|[^A-Za-z])","i").test(text) }
+    catch(e){ return text.toLowerCase().indexOf(String(term).toLowerCase())>-1 }
+  }
+
+  /* التصحيح بعد الترجمة: لو الأصل فيه كلمة معروفة والترجمة رجّعت معناها الغلط */
+  function fix(out,src,target){
+    var o=String(out==null?"":out), s=String(src==null?"":src), i, r;
+    if(!o||!s) return o;
+    if(target==="ar"){
+      for(i=0;i<W.length;i++){
+        r=W[i]; if(!r||r.length<3) continue;
+        if(!hasEn(s,r[0])) continue;
+        if(!hasAr(o,r[1])) continue;
+        if(hasAr(o,r[2])) continue;
+        o=repAr(o,r[1],r[2]);
+      }
+    }
+    return o;
+  }
+  return {version:GLOSSARY.version,lookup:lookup,fix:fix,norm:norm};
+})();
+
+/* ==================================================================
    إعدادات قاعدة الطلبات (عدلي هنا بس)
    ================================================================== */
 var ORDERS = {
@@ -607,13 +830,20 @@ var I18N=(function(){
   function get(t,l){ var k=keyOf(t,l); if(Object.prototype.hasOwnProperty.call(mem,k)) return mem[k];
     try{ var v=localStorage.getItem(k); if(v!==null){ mem[k]=v; return v } }catch(e){}
     return null }
-  function put(t,l,v){ mem[keyOf(t,l)]=v; try{ localStorage.setItem(keyOf(t,l),v) }catch(e){} }
-  function tx(t){ if(!needs(t)) return t; var v=get(clean(t),lang); return v===null?t:v }
-  function txIn(t,l){ if(!needs(t,l)) return t; var v=get(clean(t),l); return v===null?t:v }
+  function put(t,l,v){ v=GLOSS.fix(v,t,l); mem[keyOf(t,l)]=v; try{ localStorage.setItem(keyOf(t,l),v) }catch(e){} }
   function clean(t){ return String(t).replace(/\s+/g," ").trim() }
+  function tx(t){ return txIn(t,lang) }
+  function txIn(t,l){
+    if(!needs(t,l)) return t;
+    var s=clean(t), g=GLOSS.lookup(s,l);
+    if(g!==null) return g;                     /* القاموس عارف الكلمة: مش بتتبعت للترجمة الآلية */
+    var v=get(s,l);
+    return (v===null) ? t : GLOSS.fix(v,s,l);  /* تصحيح المعنى الغلط بعد الترجمة */
+  }
   function missing(list,l){ var out=[],seen={},i,s;
     for(i=0;i<list.length;i++){ s=(list[i]==null)?"":String(list[i]);
       if(!needs(s,l)) continue; s=clean(s); if(!s||seen[s]) continue; seen[s]=1;
+      if(GLOSS.lookup(s,l)!==null) continue;
       if(get(s,l)===null) out.push(s) }
     return out }
   function gtx(batch,l){
@@ -736,6 +966,8 @@ var COLS={
   price:["price","السعر","سعر","الثمن"],
   oldPrice:["old price","oldprice","old_price","old-price","سعر قديم","السعر القديم","السعر قبل الخصم"],
   description:["description","desc","details","الوصف","وصف","التفاصيل"],
+  nameAr:["name ar","name_ar","name-ar","namearabic","name arabic","arabic name","الاسم بالعربي","الاسم العربي","الاسم عربي"],
+  descAr:["description ar","description_ar","description-ar","desc ar","descriptionarabic","arabic description","الوصف بالعربي","الوصف العربي","الوصف عربي"],
   category:["category","cat","section","القسم","التصنيف","الفئة","النوع"],
   images:["images","image","photos","photo","الصور","الصورة","صور"],
   available:["available","stock","in stock","متاح","متوفر","المتوفر","الإتاحة","الاتاحة"],
@@ -826,7 +1058,9 @@ function rowsToProducts(rows){
       images:splitImages(cell(rows[i],ix.images)),
       available:isAvailable(cell(rows[i],ix.available)),
       ends:parseOfferEnd(cell(rows[i],ix.offerEnds)),
-      stock:parseStock(cell(rows[i],ix.stock))
+      stock:parseStock(cell(rows[i],ix.stock)),
+      nameAr:cell(rows[i],ix.nameAr),
+      descAr:cell(rows[i],ix.descAr)
     });
   }
   return out;
@@ -893,8 +1127,14 @@ function normTxt(s){
     .replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647")
     .replace(/\s+/g," ").trim().toLowerCase();
 }
+/* ---------- اسم ووصف المنتج بلغة العرض (بيدعم Name AR / Description AR) ---------- */
+function nameOf(p){ return (I18N.get()==="ar"&&p.nameAr)?p.nameAr:I18N.tx(p.name) }
+function descOf(p){ return (I18N.get()==="ar"&&p.descAr)?p.descAr:I18N.tx(p.description) }
+function nameArOf(p){ return p.nameAr?p.nameAr:I18N.txIn(p.name,"ar") }
 function hay(p){
   var a=[p.name,p.description,p.category,catLabel(p.category),
+    p.nameAr||"",p.descAr||"",
+    GLOSS.lookup(p.name,"ar")||"",GLOSS.lookup(p.description,"ar")||"",
     I18N.txIn(p.name,"ar"),I18N.txIn(p.name,"en"),
     I18N.txIn(p.description,"ar"),I18N.txIn(p.description,"en"),
     I18N.txIn(p.category,"ar"),I18N.txIn(p.category,"en")];
@@ -918,7 +1158,7 @@ function onSearch(){
   var need=/[\u0600-\u06FF]/.test(s)?"ar":"en";
   if(need===I18N.get()||trTried[need]) return;
   trTried[need]=1;
-  I18N.ensure(allTexts(),need,function(got){ if(got>0) render() });
+  I18N.ensure(allTexts(need),need,function(got){ if(got>0) render() });
 }
 function cardHTML(p){
   var av=inStock(p), et=endsText(p), st=stockText(p), thumb;
@@ -931,7 +1171,7 @@ function cardHTML(p){
     thumb='<div class="thumb"><span class="ph">'+PH+'</span>'+tag+strip+'</div>';
   }
   return '<div class="card'+(av?"":" off")+'" data-id="'+p.id+'" role="button" tabindex="0">'+thumb+
-    '<div class="b"><h3>'+esc(I18N.tx(p.name))+'</h3><p>'+esc(I18N.tx(p.description))+'</p>'+
+    '<div class="b"><h3>'+esc(nameOf(p))+'</h3><p>'+esc(descOf(p))+'</p>'+
     '<div class="price-row">'+priceBlock(p)+'</div>'+
     '<div class="stock'+(stockLeft(p)!==null&&stockLeft(p)<=2&&st?" low":"")+'">'+esc(st)+'</div>'+
     '<button class="add" data-add="'+p.id+'"'+(av?"":" disabled")+'>'+(av?UI("add"):UI("unavailable"))+'</button></div></div>';
@@ -965,15 +1205,25 @@ function render(){
   ensureTexts();
 }
 function catLabel(c){ return c===DEFAULT_CAT ? UI("defCat") : I18N.tx(c) }
-function allTexts(){ var l=[],i,p; for(i=0;i<products.length;i++){ p=products[i]; l.push(p.name,p.description); if(p.category!==DEFAULT_CAT) l.push(p.category) } return l }
+/* النصوص اللي بتتبعت للترجمة: أي نص عنده ترجمة يدوية مش بيتبعت خالص */
+function allTexts(l){
+  l=l||I18N.get();
+  var out=[],i,p;
+  for(i=0;i<products.length;i++){ p=products[i];
+    if(!(l==="ar"&&p.nameAr)) out.push(p.name);
+    if(!(l==="ar"&&p.descAr)) out.push(p.description);
+    if(p.category!==DEFAULT_CAT) out.push(p.category);
+  }
+  return out;
+}
 function ensureTexts(){ I18N.ensure(allTexts(),null,function(got){ if(got>0) repaint() }) }
 function repaint(){ render(); upd(); if(document.getElementById("gal").classList.contains("open")) refreshGallery(); repaintToast() }
 function setCat(c){ activeCat=c; render(); window.scrollTo(0,0) }
 
 /* ---------- المعرض ---------- */
 function paintGalMeta(p){
-  document.getElementById("galName").textContent=I18N.tx(p.name);
-  document.getElementById("galDesc").textContent=I18N.tx(p.description)||"";
+  document.getElementById("galName").textContent=nameOf(p);
+  document.getElementById("galDesc").textContent=descOf(p)||"";
   document.getElementById("galPrice").innerHTML=priceBlock(p)+(hasOld(p)?'<span class="badge">'+offBadge(p)+'</span>':'');
   var et=endsText(p), ge=document.getElementById("galEnds");
   if(ge){ if(et){ ge.innerHTML='<div class="ends">'+CLOCK+esc(et)+'</div>' } else { ge.innerHTML="" } }
@@ -1038,7 +1288,7 @@ function upd(){
     n+=cart[k]; t+=p.price*cart[k];
     line=p.price>0?fmtMoney(p.price)+" "+UI("currency"):UI("askPrice");
     if(cart[k]>1) line+=" × "+cart[k];
-    h+='<div class="row item"><div class="nm">'+esc(I18N.tx(p.name))+'</div>'+
+    h+='<div class="row item"><div class="nm">'+esc(nameOf(p))+'</div>'+
       '<button class="rm" type="button" data-rm="'+k+'" aria-label="'+esc(UI("removeAria"))+'">✕</button>'+
       '<div class="pr">'+line+'</div>'+
       '<div class="q"><button type="button" data-chg="'+k+'" data-d="-1" aria-label="-">−</button><b>'+cart[k]+'</b>'+
@@ -1062,7 +1312,7 @@ function orderText(){
     k=keys[i]; p=byId(parseInt(k,10)); if(!p) continue;
     t+=p.price*cart[k];
     pt=p.price>0?(fmtMoney(p.price)+" "+A.currency):A.askPrice;
-    l.push("- "+I18N.txIn(p.name,"ar")+" × "+cart[k]+" ("+pt+")");
+    l.push("- "+nameArOf(p)+" × "+cart[k]+" ("+pt+")");
   }
   l.push("","الاجمالي: "+(t>0?fmtMoney(t)+" "+A.currency:A.agreed));
   l.push(A.orderShip);
@@ -1102,7 +1352,7 @@ function orderPayload(){
   for(i=0;i<keys.length;i++){
     k=keys[i]; p=byId(parseInt(k,10)); if(!p) continue;
     q=cart[k]; total+=p.price*q;
-    items.push({name:I18N.txIn(p.name,"ar"),qty:q,price:p.price});
+    items.push({name:nameArOf(p),qty:q,price:p.price});
   }
   return {id:orderId(),
     name:(document.getElementById("cname").value||"").trim(),
@@ -1162,7 +1412,7 @@ function bumpCount(){
 function showToast(id){
   var p=byId(id); if(!p) return;
   toastPid=id;
-  document.getElementById("toastTxt").textContent=UI("addedTo")+" "+I18N.tx(p.name);
+  document.getElementById("toastTxt").textContent=UI("addedTo")+" "+nameOf(p);
   document.getElementById("toastAct").textContent=UI("viewCart");
   document.body.classList.add("toasting");
   document.getElementById("toast").classList.add("on");
@@ -1178,7 +1428,7 @@ function hideToast(){
 function repaintToast(){
   if(toastPid<0) return;
   var p=byId(toastPid); if(!p) return;
-  document.getElementById("toastTxt").textContent=UI("addedTo")+" "+I18N.tx(p.name);
+  document.getElementById("toastTxt").textContent=UI("addedTo")+" "+nameOf(p);
   document.getElementById("toastAct").textContent=UI("viewCart");
 }
 function confirmAdd(id){
@@ -1264,7 +1514,7 @@ function fbOpen(pid){
   fbPid=(typeof pid==="number"&&pid>=0)?pid:-1;
   fbStars=0;
   var p=fbPid>=0?byId(fbPid):null, f=document.getElementById("fbFor");
-  if(f){ if(p){ f.textContent=UI("fbAbout")+" "+I18N.tx(p.name); f.className="fbFor on" } else { f.textContent=""; f.className="fbFor" } }
+  if(f){ if(p){ f.textContent=UI("fbAbout")+" "+nameOf(p); f.className="fbFor on" } else { f.textContent=""; f.className="fbFor" } }
   var t=document.getElementById("fbText"); if(t) t.value="";
   var n=document.getElementById("fbName"); if(n) n.value="";
   var w=document.getElementById("fb"); if(!w) return;
@@ -1283,7 +1533,7 @@ function fbSubmit(){
   var d=new Date(), pd=function(x){ return (x<10?"0":"")+x };
   var ts=d.getFullYear()+"-"+pd(d.getMonth()+1)+"-"+pd(d.getDate())+" "+pd(d.getHours())+":"+pd(d.getMinutes());
   var l=[UI("fbHead")];
-  if(p) l.push(UI("fbProduct")+": "+I18N.tx(p.name));
+  if(p) l.push(UI("fbProduct")+": "+nameOf(p));
   l.push(UI("fbRating")+": "+fbStars+"/5");
   if(txt) l.push(UI("fbComment")+": "+txt);
   if(nm) l.push(UI("fbNameLbl")+": "+nm);
