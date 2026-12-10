@@ -495,6 +495,7 @@ html[data-theme=dark] #fb{background:rgba(0,0,0,.62)}
     <div id="items"></div>
     <div class="tot"><div class="tl"><b id="totalLbl">الاجمالي</b><span id="shipShort">الشحن بيتفق عليه على واتساب</span></div><b id="total"></b></div>
     <input id="cname" placeholder="الاسم">
+    <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="الموبايل">
     <textarea id="caddr" rows="2" placeholder="العنوان"></textarea>
     <div class="pay" id="pay"></div>
   </div>
@@ -505,6 +506,20 @@ html[data-theme=dark] #fb{background:rgba(0,0,0,.62)}
   </div>
 </div></div>
 <script>
+/* ==================================================================
+   إعدادات قاعدة الطلبات (عدلي هنا بس)
+   ================================================================== */
+var ORDERS = {
+  // 1) الصقي هنا رابط الـ Web app اللي هتاخديه من Apps Script بعد النشر.
+  //    شكله بيبدأ بـ https://script.google.com/macros/s/ وبيخلص بـ /exec
+  // 2) سيبيه فاضي "" لو مش عايزة تسجلي الطلبات في الشيت:
+  //    الموقع هيشتغل زي الأول بالظبط والطلبات هتروح واتساب بس.
+  endpoint: "https://script.google.com/macros/s/AKfycbwyHOrPCPX4wXxcjUnucrIc-xQ3CjiG4xaCXNYZv6mqmad5KGO_SkkA50PkjwfM1UPu/exec"
+};
+/* ==================================================================
+   نهاية إعدادات قاعدة الطلبات — متعدليش تحت السطر ده
+   ================================================================== */
+
 /* ============ الإعدادات (عدلي هنا بس) ============ */
 var CONFIG = {
   storeName: "بسمة ستور",
@@ -523,7 +538,8 @@ var CONFIG = {
 var STR={
   ar:{store:function(){return CONFIG.storeName||"متجري"},cart:"السلة",all:"الكل",add:"اضف للسلة",added:"اتضاف ✓",addedTo:"اتضاف للسلة:",viewCart:"شوف السلة",shipShort:"الشحن بيتفق عليه على واتساب",cartEmptyHint:"لسه مفيش منتجات في السلة. اختار من المنتجات اللي تحت.",removeAria:"احذف المنتج",closeAria:"اقفل السلة",checkout:"أكمل الطلب",orderNote:"بعد ما تبعت الطلب، بنتفق معاك على التوصيل والدفع في واتساب: كاش عند الاستلام أو محفظة موبايل.",unavailable:"غير متاح",askPrice:"السعر عند السؤال",
     currency:"جنيه",emptyCart:"السلة فاضية",total:"الاجمالي",order:"ابعت الطلب على واتساب",back:"رجوع للمنتجات",
-    namePh:"الاسم",addrPh:"العنوان",foot:"الطلب بيتم عن طريق واتساب",lang:"English",
+    namePh:"الاسم",addrPh:"العنوان",phonePh:"رقم الموبايل",foot:"الطلب بيتم عن طريق واتساب",lang:"English",
+    phoneReq:"اكتب رقم الموبايل الأول عشان نقدر نكلمك.",phoneBad:"رقم الموبايل مش مظبوط. اكتبه بالأرقام زي 01012345678.",orderPhone:"الموبايل",
     translating:"بنجهز الترجمة…",trFail:"الترجمة مش متاحة دلوقتي، بنعرض النص الأصلي.",
     loading:"بنحمّل المنتجات…",retry:"جربي تاني",
     emptySheet:"الشيت فاضي لسه. ضيفي المنتجات في الشيت وبعدين اضغطي جربي تاني.",
@@ -551,7 +567,8 @@ var STR={
     pay:function(){return "الدفع: كاش عند الاستلام أو محفظة موبايل.<br>لو حبيت تحول على المحفظة: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")، وابعت صورة التحويل في الواتساب."}},
   en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",added:"Added ✓",addedTo:"Added to cart:",viewCart:"View cart",shipShort:"Delivery agreed on WhatsApp",cartEmptyHint:"No products in your cart yet. Pick something from the list below.",removeAria:"Remove item",closeAria:"Close cart",checkout:"Checkout",orderNote:"After you send the order, we agree delivery and payment on WhatsApp: cash on delivery or mobile wallet.",unavailable:"Out of stock",askPrice:"Price on request",
     currency:"EGP",emptyCart:"Your cart is empty",total:"Total",order:"Send order on WhatsApp",back:"Back to products",
-    namePh:"Your name",addrPh:"Your address",foot:"Orders are placed on WhatsApp",lang:"العربية",
+    namePh:"Your name",addrPh:"Your address",phonePh:"Your mobile number",foot:"Orders are placed on WhatsApp",lang:"العربية",
+    phoneReq:"Please enter your mobile number so we can reach you.",phoneBad:"That mobile number does not look right. Use digits only, like 01012345678.",orderPhone:"Phone",
     translating:"Translating…",trFail:"Translation is not available right now, showing the original text.",
     loading:"Loading products…",retry:"Try again",
     emptySheet:"The sheet is still empty. Add products in the sheet, then tap Try again.",
@@ -1051,12 +1068,76 @@ function orderText(){
   l.push(A.orderShip);
   l.push(A.orderPay);
   l.push("الاسم: "+(document.getElementById("cname").value||"-"));
+  l.push(A.orderPhone+": "+(normPhone(document.getElementById("cphone").value)||"-"));
   l.push("العنوان: "+(document.getElementById("caddr").value||"-"));
   return l.join("\n");
 }
+/* ---------- قاعدة الطلبات: بنسجل الطلب في الشيت وبعدها واتساب ---------- */
+var ORDER_ID_KEY="basma_store_order_id_v1", ORDER_ID_WINDOW=10*60*1000, ordering=false;
+function normPhone(v){
+  var s=String(v||"");
+  s=s.replace(/[٠-٩]/g,function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)) });
+  s=s.replace(/[۰-۹]/g,function(d){ return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)) });
+  s=s.replace(/[\s\-()]/g,"").replace(/^\+/,"");
+  return s.replace(/[^0-9]/g,"");
+}
+function orderSignature(){
+  var keys=Object.keys(cart).sort(),parts=[],i,p;
+  for(i=0;i<keys.length;i++){ p=byId(parseInt(keys[i],10)); if(p) parts.push(keys[i]+"x"+cart[keys[i]]) }
+  parts.push((document.getElementById("cname").value||"").trim());
+  parts.push(normPhone(document.getElementById("cphone").value));
+  parts.push((document.getElementById("caddr").value||"").trim());
+  return parts.join("|");
+}
+function orderId(){
+  var sig=orderSignature(),saved=null,id;
+  try{ saved=JSON.parse(localStorage.getItem(ORDER_ID_KEY)||"null") }catch(e){ saved=null }
+  if(saved&&saved.id&&saved.sig===sig&&(Date.now()-saved.ts)<ORDER_ID_WINDOW) return saved.id;
+  id="BS-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  try{ localStorage.setItem(ORDER_ID_KEY,JSON.stringify({id:id,sig:sig,ts:Date.now()})) }catch(e){}
+  return id;
+}
+function orderPayload(){
+  var keys=Object.keys(cart),items=[],total=0,i,k,p,q;
+  for(i=0;i<keys.length;i++){
+    k=keys[i]; p=byId(parseInt(k,10)); if(!p) continue;
+    q=cart[k]; total+=p.price*q;
+    items.push({name:I18N.txIn(p.name,"ar"),qty:q,price:p.price});
+  }
+  return {id:orderId(),
+    name:(document.getElementById("cname").value||"").trim(),
+    phone:normPhone(document.getElementById("cphone").value),
+    address:(document.getElementById("caddr").value||"").trim(),
+    items:items,total:total,currency:CONFIG.currency,page:location.href};
+}
+function postOrder(payload,done){
+  var finished=false,timer=null,url;
+  function fin(){ if(finished) return; finished=true; if(timer) clearTimeout(timer); done() }
+  url=String(ORDERS.endpoint||"").trim();
+  if(!url){ fin(); return }
+  var body="";
+  try{ body=JSON.stringify(payload) }catch(e){ fin(); return }
+  try{
+    if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:"text/plain;charset=utf-8"}))){ fin(); return }
+  }catch(e){}
+  timer=setTimeout(fin,1500);
+  try{
+    fetch(url,{method:"POST",mode:"cors",cache:"no-store",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,keepalive:true}).then(fin,fin);
+  }catch(e){ fin() }
+}
 function sendOrder(){
   if(!Object.keys(cart).length){ alert(UI("emptyCart")); return }
-  window.location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(orderText());
+  var ph=normPhone(document.getElementById("cphone").value);
+  if(!ph){ document.getElementById("cphone").focus(); alert(UI("phoneReq")); return }
+  if(!/^[0-9]{10,13}$/.test(ph)){ document.getElementById("cphone").focus(); alert(UI("phoneBad")); return }
+  if(ordering) return;
+  ordering=true;
+  var wa="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(orderText());
+  postOrder(orderPayload(),function(){
+    window.location.href=wa;
+    setTimeout(function(){ ordering=false },2000);
+  });
 }
 
 /* ---------- تأكيد الإضافة ---------- */
@@ -1308,6 +1389,7 @@ function applyLabels(){
   document.getElementById("qClear").setAttribute("aria-label",UI("clearAria"));
   paintQ();
   document.getElementById("cname").placeholder=UI("namePh");
+  document.getElementById("cphone").placeholder=UI("phonePh");
   document.getElementById("caddr").placeholder=UI("addrPh");
   document.getElementById("pay").innerHTML=UI("pay");
   T("totalLbl",UI("total"));
