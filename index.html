@@ -1242,7 +1242,7 @@ function shippingText(l){
 
 /* ============ الترجمة الفورية ============ */
 var STR={
-  ar:{store:function(){return CONFIG.storeName||"متجري"},cart:"السلة",all:"الكل",add:"اضف للسلة",added:"اتضاف",addedTo:"اتضاف للسلة:",viewCart:"شوف السلة",shipShort:function(){return "الشحن يُتفق عليه على واتساب"},cartEmptyHint:"لسه مفيش منتجات في السلة. اختار من المنتجات اللي تحت.",removeAria:"احذف المنتج",closeAria:"اقفل السلة",checkout:"أكمل الطلب",coGo:"اعرض السلة",clearCart:"تفريغ السلة",clearAsk:"تفريغ السلة كلها؟ هتشيلي كل المنتجات منها.",sentCleared:"تم إرسال طلبك — السلة اتفضت.",orderNote:"بعد التأكيد تُعرض فاتورتك وتُرسل إلى واتساب في خطوة واحدة. يُسدد المقدم 50% خلال 24 ساعة من التأكيد، والمتبقي عند الاستلام.",unavailable:"غير متاح",askPrice:"السعر عند السؤال",
+  ar:{store:function(){return CONFIG.storeName||"متجري"},cart:"السلة",all:"الكل",add:"اضف للسلة",added:"اتضاف",addedTo:"اتضاف للسلة:",viewCart:"شوف السلة",shipShort:function(){return "الشحن يُتفق عليه على واتساب"},cartEmptyHint:"لسه مفيش منتجات في السلة. اختار من المنتجات اللي تحت.",removeAria:"احذف المنتج",closeAria:"اقفل السلة",checkout:"أكمل الطلب",coGo:"اعرض السلة",clearCart:"تفريغ السلة",clearAsk:"تفريغ السلة كلها؟ هتشيلي كل المنتجات منها.",sentCleared:"تم إرسال طلبك — السلة اتفضت.",orderNote:"بعد التأكيد تُعرض فاتورتك وتُرسل إلى واتساب في خطوة واحدة. يُسدد المقدم 50% خلال 24 ساعة من التأكيد، والمتبقي عند الاستلام.",unavailable:"غير متاح",askPrice:"السعر عند السؤال",priceTbd:"السعر يُحدد بعد التأكيد",
     currency:"جنيه",emptyCart:"السلة فاضية",total:"الاجمالي",order:"تأكيد الطلب",back:"رجوع للمنتجات",
     namePh:"الاسم",addrPh:"العنوان",phonePh:"رقم الموبايل",foot:"الطلب بيتم عن طريق واتساب",lang:"English",
     phoneReq:"اكتب رقم الموبايل الأول عشان نقدر نكلمك.",phoneBad:"رقم الموبايل مش مظبوط. اكتبه بالأرقام زي 01012345678.",orderPhone:"الموبايل",
@@ -1300,7 +1300,7 @@ var STR={
     payHolder:function(){return "اسم المحفظة: "+CONFIG.walletName},
     payProof:"بعد التحويل أرسل صورة التحويل على واتساب لتأكيد الطلب.",
     lastInv:"آخر فاتورة"},
-  en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",added:"Added",addedTo:"Added to cart:",viewCart:"View cart",shipShort:function(){return "Shipping is agreed on WhatsApp"},cartEmptyHint:"No products in your cart yet. Pick something from the list below.",removeAria:"Remove item",closeAria:"Close cart",checkout:"Checkout",coGo:"View cart",clearCart:"Empty cart",clearAsk:"Empty the whole cart? All items will be removed.",sentCleared:"Your order was sent — the cart is now empty.",orderNote:"After you confirm, your invoice appears — send it on WhatsApp in one step. 50% deposit within 24 hours of confirmation, balance on delivery.",unavailable:"Out of stock",askPrice:"Price on request",
+  en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",added:"Added",addedTo:"Added to cart:",viewCart:"View cart",shipShort:function(){return "Shipping is agreed on WhatsApp"},cartEmptyHint:"No products in your cart yet. Pick something from the list below.",removeAria:"Remove item",closeAria:"Close cart",checkout:"Checkout",coGo:"View cart",clearCart:"Empty cart",clearAsk:"Empty the whole cart? All items will be removed.",sentCleared:"Your order was sent — the cart is now empty.",orderNote:"After you confirm, your invoice appears — send it on WhatsApp in one step. 50% deposit within 24 hours of confirmation, balance on delivery.",unavailable:"Out of stock",askPrice:"Price on request",priceTbd:"Price confirmed after the order",
     currency:"EGP",emptyCart:"Your cart is empty",total:"Total",order:"Confirm order",back:"Back to products",
     namePh:"Your name",addrPh:"Your address",phonePh:"Your mobile number",foot:"Orders are placed on WhatsApp",lang:"العربية",
     phoneReq:"Please enter your mobile number so we can reach you.",phoneBad:"That mobile number does not look right. Use digits only, like 01012345678.",orderPhone:"Phone",
@@ -1668,6 +1668,7 @@ function fmtMoney(v){
   return p.join(".");
 }
 function priceText(p){ return p>0 ? fmtMoney(p)+" "+UI("currency") : UI("askPrice") }
+function priceTextOf(p){ return (p&&p.price>0) ? fmtMoney(p.price)+" "+UI("currency") : (isNoPriceCat(p)?UI("priceTbd"):UI("askPrice")) }
 /* عرض محدود المدة: القديم بيتشال أول ما التاريخ يعدي */
 function offerLive(p){ return !!(p&&p.ends&&p.ends>Date.now()) }
 function hasOld(p){ return !!(p && p.price>0 && p.oldPrice>p.price && (!p.ends || offerLive(p))) }
@@ -2030,7 +2031,7 @@ function upd(){
   for(i=0;i<keys.length;i++){
     k=keys[i]; p=byId(parseInt(k,10)); if(!p) continue;
     n+=cart[k]; t+=p.price*cart[k];
-    line=p.price>0?fmtMoney(p.price)+" "+UI("currency"):UI("askPrice");
+    line=p.price>0?fmtMoney(p.price)+" "+UI("currency"):(isNoPriceCat(p)?UI("priceTbd"):UI("askPrice"));
     if(cart[k]>1) line+=" × "+cart[k];
     h+='<div class="row item"><div class="nm">'+esc(nameOf(p))+'</div>'+
       '<button class="rm" type="button" data-rm="'+k+'" aria-label="'+esc(UI("removeAria"))+'">✕</button>'+
@@ -2075,7 +2076,7 @@ function orderText(){
   for(i=0;i<keys.length;i++){
     k=keys[i]; p=byId(parseInt(k,10)); if(!p) continue;
     t+=p.price*cart[k];
-    pt=p.price>0?(fmtMoney(p.price)+" "+A.currency):A.askPrice;
+    pt=p.price>0?(fmtMoney(p.price)+" "+A.currency):(isNoPriceCat(p)?A.priceTbd:A.askPrice);
     l.push("- "+nameArOf(p)+" × "+cart[k]+" ("+pt+")");
   }
   var dp=depositOf(t);
@@ -2223,7 +2224,7 @@ function repaintToast(){
 function confirmAdd(id){
   var p=byId(id);
   if(!p||!inStock(p)) return;
-  if(!(p.price>0)){ openAsk(id); return }
+  if(!canAdd(p)){ openAsk(id); return }
   if(doneTimers[id]) return;
   var before=cart[id]||0;
   addToCart(id);
@@ -2335,7 +2336,7 @@ function invoiceLines(inv){
   l.push("*المنتجات*");
   for(i=0;i<inv.items.length;i++){
     it=inv.items[i];
-    l.push("• "+it.name+" × "+it.qty+" = "+((it.price>0)?(fmtMoney(it.price*it.qty)+" "+A.currency):A.askPrice));
+    l.push("• "+it.name+" × "+it.qty+" = "+((it.price>0)?(fmtMoney(it.price*it.qty)+" "+A.currency):A.priceTbd));
   }
   l.push("");
   l.push("*الحساب*");
@@ -2385,7 +2386,7 @@ function renderInvoice(inv){
   for(i=0;i<inv.items.length;i++){
     it=inv.items[i];
     rows+='<tr><td>'+esc(it.name)+(it.qty>1?' <span class="q">×'+it.qty+'</span>':'')+'</td>'+
-      '<td class="num">'+((it.price>0)?esc(fmtMoney(it.price*it.qty)+" "+UI("currency")):esc(UI("askPrice")))+'</td></tr>';
+      '<td class="num">'+((it.price>0)?esc(fmtMoney(it.price*it.qty)+" "+UI("currency")):esc(UI("priceTbd")))+'</td></tr>';
   }
   b.innerHTML=
     '<div class="invHead"><span>'+esc(UI("invOrderNo"))+': <b dir="ltr">'+esc(inv.no)+'</b></span>'+
@@ -2463,7 +2464,7 @@ function load(){
       return;
     }
     products=p;
-    Object.keys(cart).forEach(function(k){var prod=byId(parseInt(k,10));if(!prod||!(prod.price>0)||!inStock(prod))delete cart[k];else if(prod.stock!==null&&cart[k]>prod.stock)cart[k]=prod.stock});
+    Object.keys(cart).forEach(function(k){var prod=byId(parseInt(k,10));if(!prod||!canAdd(prod))delete cart[k];else if(prod.stock!==null&&cart[k]>prod.stock)cart[k]=prod.stock});
     activeCat="*"; searchQ=""; videoDead={};
     var qi=document.getElementById("q"); if(qi) qi.value="";
     render(); upd(); hideMsg(); offerSig();
