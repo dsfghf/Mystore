@@ -492,7 +492,7 @@ footer .fCopy{font-size:10.5px;color:var(--ink3)}
 /* ===== أيقونات ===== */
 .add{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .add svg{width:16px;height:16px;flex:0 0 auto}
-.add.ask{background:var(--ok);color:var(--ok-ink)}
+.add.ask{background:var(--accent);color:var(--accent-ink)}
 .card .favMark svg{width:16px;height:16px;display:block;margin:auto}
 #toast .tk svg{width:11px;height:11px;display:block}
 .galActs{display:flex;gap:8px;margin-top:8px}
@@ -630,7 +630,7 @@ html[data-theme=dark] .payCopy:active{background:var(--accent-fill-hi);color:var
 html[data-theme=dark] .add:disabled{background:rgba(255,240,225,.055);color:var(--ink3)}
 html[data-theme=dark] .add.done,
 html[data-theme=dark] .add.done:disabled,
-html[data-theme=dark] .add.ask{background:var(--ok);color:var(--ok-ink)}
+html[data-theme=dark] .add.ask{background:#8A2436;color:#FFF7ED}
 
 /* البحث والفلاتر */
 html[data-theme=dark] #q{background:var(--card);border-color:var(--line2)}
@@ -714,67 +714,84 @@ html[data-theme=dark] #storeTools select{background:var(--card);border-color:var
   html[data-theme=dark] .pm{background:#fff;border-color:#D9D1C3;color:#5F584E}
 }
 </style>
-<style id="themeWarm">
-/* ===== الوضع الليلي: نسخة دافية من باليت النهار — أرضية بني-فحمي دافية، نص كريمي، دهبي دافي، نبيتي أكسنت بس ===== */
+<style id="themeBlueWhite">
+/* ===== الوضع الليلي: أزرق وأبيض — أرضية كروت أزرق ملكي، نص أبيض، أزرار بيضا بنص كحلي ===== */
 html[data-theme=dark]{
-  --bg:#251F19; --card:#2F2822; --card2:#3A322A; --sheet:#2F2822;
-  --ink:#FFF6E9; --ink2:#DACDBB; --ink3:#AB9C89;
-  --line:#3C342C; --line2:#4D443A;
-  --accent:#EBC78E; --accent-hi:#D6AE73; --accent-ink:#FFF7ED; --accent-soft:#3A3024;
-  --accent-fill:#8A2436; --accent-fill-hi:#7A1F2C;
-  --sand:#3A322A; --sand-ink:#EBC78E;
-  --ok:#177244; --ok-ink:#FFFFFF; --ok-soft:#1B3024;
-  --danger:#FFA48C; --danger-soft:#3A211B;
-  --warn:#F0B274; --star:#EBC78E;
-  --glow:#332B23;
-  --hd-bg:rgba(37,31,25,.93); --bar-bg:rgba(47,40,34,.97);
-  --toast:#3A322A; --toast-ink:#FFF6E9;
-  --stage:#171310;
-  --logo-ink:#FFF6E9;
-  --sh1:0 1px 2px rgba(0,0,0,.45);
-  --sh2:0 16px 34px rgba(0,0,0,.55);
+  --bg:#0F1A33; --card:#16243F; --card2:#1D2E4E; --sheet:#16243F;
+  --ink:#FFFFFF; --ink2:#DCE4F5; --ink3:#B6C2DC;
+  --line:#243B5E; --line2:#33507C;
+  --accent:#FFFFFF; --accent-hi:#E6ECF7; --accent-ink:#0F1A33; --accent-soft:#1A2A48;
+  --accent-fill:#FFFFFF; --accent-fill-hi:#E6ECF7;
+  --sand:#1D2E4E; --sand-ink:#FFFFFF;
+  --ok:#1D2E4E; --ok-ink:#FFFFFF; --ok-soft:#1A2A48;
+  --danger:#FFFFFF; --danger-soft:#1D2E4E;
+  --warn:#FFFFFF; --star:#FFFFFF;
+  --glow:#1B2E52;
+  --hd-bg:rgba(15,26,51,.93); --bar-bg:rgba(22,36,63,.97);
+  --toast:#1D2E4E; --toast-ink:#FFFFFF;
+  --stage:#0A1428;
+  --logo-ink:#FFFFFF;
+  --sh1:0 1px 2px rgba(0,0,0,.4);
+  --sh2:0 16px 34px rgba(0,0,0,.5);
 }
 html[data-theme=dark] #themeBtn,
 html[data-theme=dark] #langBtn,
-html[data-theme=dark] #cartBtn.empty{background:rgba(255,243,224,.08);border-color:var(--line2);color:var(--ink2)}
-html[data-theme=dark] .cnum{background:#FFF1DD;color:#5C1420}
-html[data-theme=dark] .card{box-shadow:0 0 0 1px rgba(255,235,205,.09)}
-html[data-theme=dark] .thumb{background:#362E26}
-html[data-theme=dark] .thumb .ph{color:#92826F;opacity:.8}
-html[data-theme=dark] .thumb:after{box-shadow:inset 0 -1px 0 rgba(255,235,205,.07)}
-html[data-theme=dark] .card .favMark{background:rgba(40,33,27,.92);color:#EBC78E}
-html[data-theme=dark] .card .favMark.on{color:#F5A3B0}
+html[data-theme=dark] #cartBtn.empty{background:rgba(255,255,255,.10);border-color:var(--line2);color:#FFFFFF}
+html[data-theme=dark] .cnum{background:#FFFFFF;color:#0F1A33}
+html[data-theme=dark] .card{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 8px 20px rgba(4,10,35,.35)}
+html[data-theme=dark] .thumb{background:#1B2E52}
+html[data-theme=dark] .thumb .ph{color:#B9C9EE;opacity:.85}
+html[data-theme=dark] .thumb:after{box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
+html[data-theme=dark] .card .favMark{background:rgba(12,26,64,.85);color:#FFFFFF}
+html[data-theme=dark] .card .favMark.on{color:#FFFFFF}
 html[data-theme=dark] .pill,
-html[data-theme=dark] .play{background:rgba(30,25,20,.74)}
-html[data-theme=dark] .ends{background:rgba(40,33,27,.95);color:#EBDAC1}
-html[data-theme=dark] .offTag{background:#6E1B28;border-color:#E8C87A}
+html[data-theme=dark] .play{background:rgba(10,20,50,.75)}
+html[data-theme=dark] .ends{background:rgba(16,32,74,.95);color:#FFFFFF}
+html[data-theme=dark] .offTag{background:#6E1B28;border-color:rgba(255,255,255,.45)}
 html[data-theme=dark] .offTag b,
-html[data-theme=dark] .offTag span{color:#F7DFA6}
-html[data-theme=dark] #qClear{background:#4E433A;color:var(--ink2)}
-html[data-theme=dark] .chip{background:rgba(255,243,224,.055);border-color:var(--line2);color:var(--ink2)}
+html[data-theme=dark] .offTag span{color:#FFFFFF}
+html[data-theme=dark] #qClear{background:#33529F;color:#FFFFFF}
+html[data-theme=dark] .chip{background:rgba(255,255,255,.10);border-color:var(--line2);color:#FFFFFF}
+html[data-theme=dark] .add:disabled{background:rgba(255,255,255,.10);color:#FFFFFF}
+html[data-theme=dark] .add.done,
+html[data-theme=dark] .add.done:disabled{background:#1D2E4E;color:#FFFFFF}
+html[data-theme=dark] .add.ask{background:#8A2436;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+html[data-theme=dark] #order{background:#FFFFFF;color:#0F1A33}
+html[data-theme=dark] #order:active{background:#E6ECF7}
+html[data-theme=dark] #toast .tk{background:#FFFFFF;color:#0F1A33}
 html[data-theme=dark] #cart,
 html[data-theme=dark] #fb,
-html[data-theme=dark] #inv{background:rgba(18,14,10,.64)}
-html[data-theme=dark] .grab{background:#5E5044}
-html[data-theme=dark] .tot,
-html[data-theme=dark] .payBox{border-color:#6E2E38}
-html[data-theme=dark] .payBox{border-inline-start-color:var(--accent-fill)}
+html[data-theme=dark] #inv{background:rgba(8,14,40,.68)}
+html[data-theme=dark] .grab{background:#4A66B4}
+html[data-theme=dark] .row .rm{background:rgba(255,255,255,.12);border-color:transparent;color:#FFFFFF}
+html[data-theme=dark] .tot{border-color:rgba(255,255,255,.28)}
+html[data-theme=dark] .payBox{border-color:rgba(255,255,255,.22);border-inline-start-color:#FFFFFF}
 html[data-theme=dark] #cart input,
-html[data-theme=dark] #cart textarea{background:#3D352D}
+html[data-theme=dark] #cart textarea{background:#1D2E4E}
 html[data-theme=dark] input::placeholder,
-html[data-theme=dark] textarea::placeholder{color:#B6A794}
-html[data-theme=dark] .pbDigits{background:#382F28;border-color:#5E4C3C}
-html[data-theme=dark] .pm{background:#3D352D;border-color:#4D443A;color:#EFDEC7}
-html[data-theme=dark] .cbtn.wa{background:#1B3024;border-color:#2F5F44;color:#6FE0A6}
-html[data-theme=dark] .star{color:#6E5E4B}
-html[data-theme=dark] #fbThanks .tic{color:#5FDC9C}
+html[data-theme=dark] textarea::placeholder{color:#C8D3EE}
+html[data-theme=dark] .pbDigits{background:#223D86;border-color:#33507C}
+html[data-theme=dark] .pm{background:#1D2E4E;border-color:#33507C;color:#FFFFFF}
+html[data-theme=dark] .cbtn{background:#16243F;border-color:#33507C;color:#FFFFFF}
+html[data-theme=dark] .cbtn.wa{background:#16243F;border-color:#33507C;color:#FFFFFF}
+html[data-theme=dark] .star{color:rgba(255,255,255,.35)}
+html[data-theme=dark] #fbThanks .tic{background:#1D2E4E;color:#FFFFFF}
 html[data-theme=dark] #cartBtn:not(.empty),
 html[data-theme=dark] .add,
 html[data-theme=dark] #cbGo,
 html[data-theme=dark] .cEmpty button,
 html[data-theme=dark] #fbSend,
-html[data-theme=dark] .payCopy{box-shadow:inset 0 0 0 1px rgba(255,240,220,.20)}
+html[data-theme=dark] .payCopy,
+html[data-theme=dark] .chip.on{font-weight:800}
 </style>
+<style id="goldAccent">
+/* ===== لمسات دهبي في الوضع الليلي (كحلي + أبيض + دهبي) ===== */
+html[data-theme=dark]{ --star:#D9B26A; }
+html[data-theme=dark] .wmN{color:#D9B26A}
+html[data-theme=dark] .wmS{color:#D9B26A}
+html[data-theme=dark] .mk{color:#FFFFFF}
+</style>
+
 </head>
 <body>
 <header><div class="hdIn">
