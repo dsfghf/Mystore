@@ -55,21 +55,23 @@ html,body{margin:0;padding:0}
 }
 /* ===== الوضع الليلي: باليت كامل، مش عكس ألوان ===== */
 html[data-theme=dark]{
-  --bg:#12100E; --card:#1C1916; --card2:#221E1A; --sheet:#1C1916;
-  --ink:#F6F0E7; --ink2:#B9B0A2; --ink3:#8D8479;
-  --line:#2B2721; --line2:#3B352C;
-  --accent:#E9A2B0; --accent-hi:#F2BCC6; --accent-ink:#1A0E12; --accent-soft:#2C161C;
-  --sand:#2B2419; --sand-ink:#E3CB9E;
-  --ok:#1E8A53; --ok-ink:#FFFFFF; --ok-soft:#132A1D;
-  --danger:#E79079; --danger-soft:#2B1B16;
-  --warn:#E2A868; --star:#E2B45E;
-  --hd-bg:rgba(18,16,14,.94);
-  --bar-bg:rgba(28,25,22,.97);
-  --toast:#2C2721; --toast-ink:#F6F0E7;
-  --stage:#0B0A09;
-  --logo-ink:#F6F0E7;
+  --bg:#0A0A0B; --card:#161619; --card2:#1F1F23; --sheet:#131316;
+  --ink:#FFFFFF; --ink2:#C7C7CE; --ink3:#9A9AA3;
+  --line:#24242A; --line2:#34343C;
+  --accent:#F79CA9; --accent-hi:#9E2233; --accent-ink:#FFF7ED; --accent-soft:#2A1218;
+  --accent-fill:#741929; --accent-fill-hi:#8A1B2C;
+  --sand:#232327; --sand-ink:#E8C68F;
+  --ok:#14874F; --ok-ink:#FFFFFF; --ok-soft:#10281B;
+  --danger:#FF9C86; --danger-soft:#2B1712;
+  --warn:#F0AE6C; --star:#E9C27C;
+  --glow:#1B1B21;
+  --hd-bg:rgba(10,10,11,.92);
+  --bar-bg:rgba(22,22,25,.97);
+  --toast:#1F1F23; --toast-ink:#FFFFFF;
+  --stage:#050506;
+  --logo-ink:#FFFFFF;
   --sh1:0 1px 2px rgba(0,0,0,.5);
-  --sh2:0 10px 26px rgba(0,0,0,.55);
+  --sh2:0 16px 34px rgba(0,0,0,.65);
 }
 body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;transition:background-color .18s ease,color .18s ease}
@@ -113,7 +115,6 @@ header{position:sticky;top:0;z-index:6;background:var(--hd-bg);border-bottom:1px
 .cnum{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;
   border-radius:999px;background:#FBF8F3;color:#5C1420;font-size:11.5px;font-weight:800;line-height:1;
   font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-html[data-theme=dark] .cnum{background:#1A0E12;color:#F2BCC6;box-shadow:none}
 #cartBtn.empty .cnum{display:none}
 #cnt{display:inline-block;min-width:1ch;text-align:center;transform-origin:50% 50%}
 @media (max-width:379px){ #cartTxt{display:none} }
@@ -205,7 +206,6 @@ html[dir=rtl] .offTag{padding:2px 15px 3px 8px;
   font-size:10.5px;font-weight:700;line-height:1.3;padding:5px 7px;text-align:center;
   border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   display:flex;align-items:center;justify-content:center;gap:4px;unicode-bidi:isolate}
-html[data-theme=dark] .ends{background:rgba(28,25,22,.94)}
 .ends svg{width:10px;height:10px;flex:0 0 auto}
 .card .b{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
 .card h3{margin:0;font-size:13.5px;line-height:1.35;font-weight:700;color:var(--ink);
@@ -244,7 +244,6 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:22px 14px 26
   display:none;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--bar-bg);
   border:1px solid var(--line2);border-radius:var(--r-lg);box-shadow:0 10px 30px rgba(27,25,23,.16);
   max-width:620px;margin:0 auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html[data-theme=dark] #coBar{box-shadow:0 10px 30px rgba(0,0,0,.6)}
 #coBar.on{display:flex}
 #coBar .cbL{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 #coBar .cbL span{font-size:11px;color:var(--ink3);line-height:1.3}
@@ -271,7 +270,6 @@ body.cobar.toasting #tr{bottom:150px}
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:1.35}
 #toastAct{flex:0 0 auto;background:rgba(255,255,255,.16);color:var(--toast-ink);border:0;
   border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;align-self:center}
-html[data-theme=dark] #toastAct{background:rgba(255,255,255,.12)}
 #tr{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--toast);
   color:var(--toast-ink);font-size:12px;padding:7px 14px;border-radius:999px;display:none;z-index:40;
   max-width:90vw;text-align:center}
@@ -308,7 +306,6 @@ html[data-theme=dark] #toastAct{background:rgba(255,255,255,.12)}
 
 /* ===== السلة ===== */
 #cart{position:fixed;inset:0;background:rgba(20,18,16,.44);z-index:30;display:none}
-html[data-theme=dark] #cart{background:rgba(0,0,0,.6)}
 #cart.open{display:block}
 #cart .p{position:absolute;bottom:0;left:0;right:0;background:var(--sheet);border-radius:var(--r-xl) var(--r-xl) 0 0;
   display:flex;flex-direction:column;max-height:92vh;overflow:hidden;
@@ -373,7 +370,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 
 
 /* ===== رأي العميل ===== */
 #fb{position:fixed;inset:0;background:rgba(20,18,16,.44);z-index:36;display:none}
-html[data-theme=dark] #fb{background:rgba(0,0,0,.62)}
 #fb.open{display:block}
 #fb .p{position:absolute;bottom:0;left:0;right:0;background:var(--sheet);
   border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:92vh;overflow:auto;
@@ -459,11 +455,9 @@ html[data-theme=dark] #fb{background:rgba(0,0,0,.62)}
 .card .favMark{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#7A6340;font-size:19px;line-height:1;box-shadow:0 1px 5px rgba(0,0,0,.18);z-index:2}
 html[dir=rtl] .card .favMark{right:auto;left:8px}
 .card .favMark.on{color:#B13D55}
-html[data-theme=dark] .card .favMark{background:rgba(28,25,22,.94);color:#E3CB9E}
-html[data-theme=dark] .card .favMark.on{color:#F19AAE}
-#cart input,#cart textarea{width:100%;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card2);color:var(--ink);font:inherit;font-size:13px;padding:11px 12px;margin-top:8px;min-height:42px}
+#cart input,#cart textarea,#cart select{width:100%;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card2);color:var(--ink);font:inherit;font-size:13px;padding:11px 12px;margin-top:8px;min-height:42px}
 #cart textarea{resize:vertical;min-height:58px}
-#cart input:focus,#cart textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#cart input:focus,#cart textarea:focus,#cart select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 /* ===== التواصل: بلوك المعلومات والفوتر ===== */
 #info .contactRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -514,7 +508,6 @@ footer .fCopy{font-size:10.5px;color:var(--ink3)}
 
 /* ===== الفاتورة ===== */
 #inv{position:fixed;inset:0;background:rgba(20,18,16,.44);z-index:38;display:none}
-html[data-theme=dark] #inv{background:rgba(0,0,0,.62)}
 #inv.open{display:block}
 #inv .p{position:absolute;inset:auto 0 0 0;background:var(--sheet);border-radius:var(--r-xl) var(--r-xl) 0 0;
   max-height:92vh;overflow:auto;padding:0 0 calc(14px + env(safe-area-inset-bottom));
@@ -565,7 +558,6 @@ main{padding:0 16px}
 .card{background:var(--card);border:0;border-radius:20px;box-shadow:none}
 @media(hover:hover){ .card:hover{box-shadow:none;transform:none;border-color:transparent} }
 .thumb{background:#fff;position:relative}
-html[data-theme=dark] .thumb{background:var(--card2)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .b{padding:14px 14px 16px;gap:7px}
 .card h3{font-size:15.5px;font-weight:600;line-height:1.42;letter-spacing:-.005em;min-height:2.84em}
@@ -584,7 +576,6 @@ html[data-theme=dark] .thumb{background:var(--card2)}
 <style id="payBoxCss">
 .payBox{background:var(--accent-soft);border:1px solid var(--line2);border-inline-start:3px solid #5C1420;
   border-radius:12px;padding:11px 12px;margin:12px 0 4px}
-html[data-theme=dark] .payBox{border-inline-start-color:#E9A2B0}
 .pbHead{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-bottom:6px}
 .pbDue{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 4px}
 .pbDue span{font-size:12px;font-weight:600;color:var(--ink2)}
@@ -607,6 +598,182 @@ html[data-theme=dark] .payBox{border-inline-start-color:#E9A2B0}
 .pmIp{background:#6B2C91;border-radius:5px;font-size:8px;letter-spacing:.02em}
 .pbNote{margin-top:9px;font-size:11.5px;line-height:1.75;color:var(--ink2)}
 .invThanks{margin:10px 0 2px;text-align:center;font-size:12px;color:var(--ink2)}
+</style>
+<style id="darkTheme">
+/* ===== الوضع الليلي: سكيم كامل لوحده ===== */
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark] body{
+  background:radial-gradient(1250px 560px at 50% -8%, var(--glow) 0%, rgba(0,0,0,0) 74%) no-repeat,var(--bg);
+}
+/* الهيدر */
+html[data-theme=dark] header{border-bottom-color:var(--line)}
+html[data-theme=dark] #themeBtn,
+html[data-theme=dark] #langBtn{background:rgba(255,240,225,.06);border-color:var(--line2);color:var(--ink2)}
+html[data-theme=dark] #themeBtn:active{background:var(--accent-soft);color:var(--accent)}
+html[data-theme=dark] #cartBtn.empty{background:rgba(255,240,225,.05);color:var(--ink2);border-color:var(--line2)}
+html[data-theme=dark] .cnum{background:#F7E9DE;color:#5C1420;box-shadow:none}
+
+/* الأزرار النبيتي: نبيتي حقيقي وواضح، مش بينك باهت */
+html[data-theme=dark] #cartBtn,
+html[data-theme=dark] #msg button,
+html[data-theme=dark] .chip.on,
+html[data-theme=dark] .add,
+html[data-theme=dark] #cbGo,
+html[data-theme=dark] .cEmpty button,
+html[data-theme=dark] #fbSend,
+html[data-theme=dark] .payCopy,
+html[data-theme=dark] #storeTools button[aria-pressed="true"]{
+  background:var(--accent-fill);color:var(--accent-ink);border-color:var(--accent-fill)}
+html[data-theme=dark] .add:active,
+html[data-theme=dark] #cbGo:active,
+html[data-theme=dark] .payCopy:active{background:var(--accent-fill-hi);color:var(--accent-ink)}
+html[data-theme=dark] .add:disabled{background:rgba(255,240,225,.055);color:var(--ink3)}
+html[data-theme=dark] .add.done,
+html[data-theme=dark] .add.done:disabled,
+html[data-theme=dark] .add.ask{background:var(--ok);color:var(--ok-ink)}
+
+/* البحث والفلاتر */
+html[data-theme=dark] #q{background:var(--card);border-color:var(--line2)}
+html[data-theme=dark] #qClear{background:#3B2A24;color:var(--ink2)}
+html[data-theme=dark] .chip{background:rgba(255,240,225,.04);border-color:var(--line2);color:var(--ink2)}
+
+/* الكروت والصور */
+html[data-theme=dark] .card{background:var(--card);box-shadow:0 0 0 1px rgba(255,232,208,.055)}
+html[data-theme=dark] .thumb{background:#2E211C}
+html[data-theme=dark] .thumb img{filter:brightness(.95) saturate(1.03)}
+html[data-theme=dark] .thumb .ph{color:#8A7466;opacity:.6}
+html[data-theme=dark] .thumb:after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 -1px 0 rgba(255,232,208,.06)}
+html[data-theme=dark] .card .favMark{background:rgba(28,19,16,.9);color:#E8C68F;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+html[data-theme=dark] .card .favMark.on{color:#F19AAE}
+html[data-theme=dark] .pill,
+html[data-theme=dark] .play{background:rgba(16,10,9,.72)}
+html[data-theme=dark] .offWrap{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+html[data-theme=dark] .offTag{background:var(--accent-fill);border-color:#E8C87A}
+html[data-theme=dark] .offTag b,
+html[data-theme=dark] .offTag span{color:#F7DFA6}
+html[data-theme=dark] .ends{background:rgba(28,19,16,.9);color:#DCC6A6;text-shadow:none}
+
+/* الشريط السفلي والتوست */
+html[data-theme=dark] #coBar{background:var(--bar-bg);border-color:var(--line2);
+  box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,232,208,.05)}
+html[data-theme=dark] #toast{border:1px solid rgba(255,232,208,.1);box-shadow:0 16px 36px rgba(0,0,0,.6)}
+html[data-theme=dark] #toastAct{background:rgba(255,240,225,.14);color:var(--toast-ink)}
+html[data-theme=dark] #tr{border:1px solid rgba(255,232,208,.1)}
+
+/* السلة والدرج */
+html[data-theme=dark] #cart,
+html[data-theme=dark] #fb,
+html[data-theme=dark] #inv{background:rgba(10,6,5,.66)}
+html[data-theme=dark] #cart .p,
+html[data-theme=dark] #fb .p,
+html[data-theme=dark] #inv .p{border-top:1px solid rgba(255,232,208,.07);box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+html[data-theme=dark] .grab{background:#4B372E}
+html[data-theme=dark] #cartX,
+html[data-theme=dark] #fbX,
+html[data-theme=dark] #invX{background:var(--card2);color:var(--ink2)}
+html[data-theme=dark] .row button{background:var(--card2);border-color:var(--line2);color:var(--ink)}
+html[data-theme=dark] .row .rm{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+html[data-theme=dark] .tot{border:1px solid #4A2028}
+html[data-theme=dark] .cFoot{box-shadow:0 -10px 18px -12px rgba(0,0,0,.75)}
+
+/* الحقول */
+html[data-theme=dark] input,
+html[data-theme=dark] textarea{background:var(--card2);border-color:var(--line2);color:var(--ink)}
+html[data-theme=dark] #cart input,
+html[data-theme=dark] #cart textarea{background:#2C1E1A}
+html[data-theme=dark] input::placeholder,
+html[data-theme=dark] textarea::placeholder{color:#A6907C}
+
+/* الدفع والشروط */
+html[data-theme=dark] .payBox{border-color:#4A2028;border-inline-start-color:var(--accent)}
+html[data-theme=dark] .pbDigits{background:#20100F;border-color:#5C2A33}
+html[data-theme=dark] .pm{background:#2A1218;border-color:#4A2028;color:#E3CDB4}
+
+/* بلوك التوصيل والفوتر */
+html[data-theme=dark] #info .box{border-color:var(--line)}
+html[data-theme=dark] .cbtn{background:var(--card2);border-color:var(--line2);color:var(--ink)}
+html[data-theme=dark] .cbtn.wa{background:var(--ok-soft);border-color:#1F5136;color:#5BD79B}
+html[data-theme=dark] footer .fContact a{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+
+/* الرأي والمعرض */
+html[data-theme=dark] .star{color:#5E463B}
+html[data-theme=dark] #fbThanks .tic{background:var(--ok-soft);color:#4FD08D}
+html[data-theme=dark] #fbAgain{border-color:var(--line2);color:var(--ink2)}
+html[data-theme=dark] #gal{background:var(--stage)}
+html[data-theme=dark] #storeTools button,
+html[data-theme=dark] #storeTools select{background:var(--card);border-color:var(--line2);color:var(--ink)}
+
+/* الطباعة من الوضع الليلي: الفاتورة تطلع فاتحة زي العادة */
+@media print{
+  html[data-theme=dark] #inv .p{background:#fff;--ink:#1B1917;--ink2:#5F584E;--ink3:#8C8478;
+    --line:#E7E0D4;--line2:#D9D1C3;--sand:#F5EEE3;--sand-ink:#6B5636;--sheet:#fff;
+    --accent:#5C1420;--accent-ink:#fff;--accent-soft:#F7E8EB}
+  html[data-theme=dark] .payBox{border-color:#E5C9CF;border-inline-start-color:#5C1420}
+  html[data-theme=dark] .pbDigits{background:#fff;border-color:#D9D1C3}
+  html[data-theme=dark] .pm{background:#fff;border-color:#D9D1C3;color:#5F584E}
+}
+</style>
+<style id="themeWarm">
+/* ===== الوضع الليلي: نسخة دافية من باليت النهار — أرضية بني-فحمي دافية، نص كريمي، دهبي دافي، نبيتي أكسنت بس ===== */
+html[data-theme=dark]{
+  --bg:#251F19; --card:#2F2822; --card2:#3A322A; --sheet:#2F2822;
+  --ink:#FFF6E9; --ink2:#DACDBB; --ink3:#AB9C89;
+  --line:#3C342C; --line2:#4D443A;
+  --accent:#EBC78E; --accent-hi:#D6AE73; --accent-ink:#FFF7ED; --accent-soft:#3A3024;
+  --accent-fill:#8A2436; --accent-fill-hi:#7A1F2C;
+  --sand:#3A322A; --sand-ink:#EBC78E;
+  --ok:#177244; --ok-ink:#FFFFFF; --ok-soft:#1B3024;
+  --danger:#FFA48C; --danger-soft:#3A211B;
+  --warn:#F0B274; --star:#EBC78E;
+  --glow:#332B23;
+  --hd-bg:rgba(37,31,25,.93); --bar-bg:rgba(47,40,34,.97);
+  --toast:#3A322A; --toast-ink:#FFF6E9;
+  --stage:#171310;
+  --logo-ink:#FFF6E9;
+  --sh1:0 1px 2px rgba(0,0,0,.45);
+  --sh2:0 16px 34px rgba(0,0,0,.55);
+}
+html[data-theme=dark] #themeBtn,
+html[data-theme=dark] #langBtn,
+html[data-theme=dark] #cartBtn.empty{background:rgba(255,243,224,.08);border-color:var(--line2);color:var(--ink2)}
+html[data-theme=dark] .cnum{background:#FFF1DD;color:#5C1420}
+html[data-theme=dark] .card{box-shadow:0 0 0 1px rgba(255,235,205,.09)}
+html[data-theme=dark] .thumb{background:#362E26}
+html[data-theme=dark] .thumb .ph{color:#92826F;opacity:.8}
+html[data-theme=dark] .thumb:after{box-shadow:inset 0 -1px 0 rgba(255,235,205,.07)}
+html[data-theme=dark] .card .favMark{background:rgba(40,33,27,.92);color:#EBC78E}
+html[data-theme=dark] .card .favMark.on{color:#F5A3B0}
+html[data-theme=dark] .pill,
+html[data-theme=dark] .play{background:rgba(30,25,20,.74)}
+html[data-theme=dark] .ends{background:rgba(40,33,27,.95);color:#EBDAC1}
+html[data-theme=dark] .offTag{background:#6E1B28;border-color:#E8C87A}
+html[data-theme=dark] .offTag b,
+html[data-theme=dark] .offTag span{color:#F7DFA6}
+html[data-theme=dark] #qClear{background:#4E433A;color:var(--ink2)}
+html[data-theme=dark] .chip{background:rgba(255,243,224,.055);border-color:var(--line2);color:var(--ink2)}
+html[data-theme=dark] #cart,
+html[data-theme=dark] #fb,
+html[data-theme=dark] #inv{background:rgba(18,14,10,.64)}
+html[data-theme=dark] .grab{background:#5E5044}
+html[data-theme=dark] .tot,
+html[data-theme=dark] .payBox{border-color:#6E2E38}
+html[data-theme=dark] .payBox{border-inline-start-color:var(--accent-fill)}
+html[data-theme=dark] #cart input,
+html[data-theme=dark] #cart textarea{background:#3D352D}
+html[data-theme=dark] input::placeholder,
+html[data-theme=dark] textarea::placeholder{color:#B6A794}
+html[data-theme=dark] .pbDigits{background:#382F28;border-color:#5E4C3C}
+html[data-theme=dark] .pm{background:#3D352D;border-color:#4D443A;color:#EFDEC7}
+html[data-theme=dark] .cbtn.wa{background:#1B3024;border-color:#2F5F44;color:#6FE0A6}
+html[data-theme=dark] .star{color:#6E5E4B}
+html[data-theme=dark] #fbThanks .tic{color:#5FDC9C}
+html[data-theme=dark] #cartBtn:not(.empty),
+html[data-theme=dark] .add,
+html[data-theme=dark] #cbGo,
+html[data-theme=dark] .cEmpty button,
+html[data-theme=dark] #fbSend,
+html[data-theme=dark] .payCopy{box-shadow:inset 0 0 0 1px rgba(255,240,220,.20)}
 </style>
 </head>
 <body>
@@ -631,7 +798,7 @@ html[data-theme=dark] .payBox{border-inline-start-color:#E9A2B0}
   <h2 id="infoT">التوصيل والدفع</h2>
   <div class="ln"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span id="shipTxt">بنشحن لكل محافظات مصر — التوصيل خلال 2 لـ 10 أيام</span></div>
   <div class="ln"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span id="payTxt">الدفع: 50% مقدم بعد تأكيد الطلب (محفظة موبايل أو إنستا باي)، والباقي عند الاستلام.</span></div>
-  <div class="ln"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span id="shipFeeTxt">الشحن 100 جنيه لكل المحافظات، على العميل</span></div>
+  <div class="ln"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span id="shipFeeTxt">الشحن يُتفق عليه على واتساب</span></div>
   <div class="ln"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span id="repTxt">راجع طلبك قبل ما تأكد الاستلام — لو فيه عيب، بيترجع</span></div>
   <div class="contactRow">
     <a class="cbtn wa" id="cWa" href="https://wa.me/201132415324" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.23 0-9.48 4.25-9.48 9.48 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.9-1.28a9.44 9.44 0 0 0 4.64 1.2c5.23 0 9.48-4.25 9.48-9.48S17.27 2.5 12.04 2.5Zm0 17.28c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.15.83.84-3.07-.2-.31a7.85 7.85 0 0 1-1.2-4.18c0-4.34 3.53-7.87 7.87-7.87 4.34 0 7.87 3.53 7.87 7.87 0 4.34-3.53 7.87-7.87 7.87Zm4.32-5.89c-.24-.12-1.4-.69-1.62-.77-.22-.08-.37-.12-.53.12-.16.24-.61.77-.75.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.71-.63-1.18-1.41-1.32-1.65-.14-.24-.01-.36.11-.48.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.53-1.29-.73-1.76-.19-.46-.39-.4-.53-.4h-.45c-.16 0-.41.06-.63.3-.22.24-.83.81-.83 1.98 0 1.17.85 2.3.97 2.46.12.16 1.68 2.56 4.07 3.59.57.24 1.01.39 1.36.5.57.18 1.09.16 1.5.1.46-.07 1.4-.57 1.6-1.13.2-.56.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg><span id="cWaTxt">واتساب</span></a>
@@ -642,7 +809,7 @@ html[data-theme=dark] .payBox{border-inline-start-color:#E9A2B0}
 <footer><div class="fWrap">
   <div class="fName" id="fName">بسمة ستور</div>
   <div class="fLines">
-    <span id="fShip">بنشحن لكل محافظات مصر — التوصيل خلال 2 لـ 10 أيام — الشحن 100 جنيه</span>
+    <span id="fShip">بنشحن لكل محافظات مصر — التوصيل خلال 2 لـ 10 أيام — الشحن يُتفق عليه على واتساب</span>
     <span id="fReplace">راجع طلبك قبل ما تأكد الاستلام — لو فيه عيب، بيترجع</span>
     <span id="fPay">الدفع: 50% مقدم بعد تأكيد الطلب، والباقي عند الاستلام</span>
   </div>
@@ -725,7 +892,7 @@ html[data-theme=dark] .payBox{border-inline-start-color:#E9A2B0}
     <div class="terms" id="terms"></div>
     <input id="cname" placeholder="الاسم">
     <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="الموبايل">
-    <input id="ccity" placeholder="المحافظة / المدينة" autocomplete="address-level2">
+    <select id="ccity" autocomplete="address-level2"><option value="" id="ccityPh">اختار المحافظة</option><option value="المنيا">المنيا</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="القليوبية">القليوبية</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="البحيرة">البحيرة</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="بني سويف">بني سويف</option><option value="الفيوم">الفيوم</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select>
     <textarea id="caddr" rows="2" placeholder="العنوان بالتفصيل"></textarea>
     <input id="clandmark" placeholder="علامة مميزة (اختياري)">
     <textarea id="corderNote" rows="2" placeholder="ملاحظات على الطلب (اختياري)"></textarea>
@@ -1045,6 +1212,8 @@ function depositPct(){ var v=Number(CONFIG.depositPct); return (isFinite(v)&&v>=
 function depositOf(total){ return Math.round(total*depositPct()*100)/10000 }
 /* الشحن: سعر ثابت لكل المحافظات */
 function shippingFee(){ var v=Number(CONFIG.shippingFee); return (isFinite(v)&&v>=0)?v:0 }
+function isMinya(g){ return /منيا/.test(String(g||"")) }
+function shipFor(g){ return isMinya(g)?0:shippingFee() }
 function shippingText(l){
   l=l||I18N.get();
   var v=shippingFee();
@@ -1054,7 +1223,7 @@ function shippingText(l){
 
 /* ============ الترجمة الفورية ============ */
 var STR={
-  ar:{store:function(){return CONFIG.storeName||"متجري"},cart:"السلة",all:"الكل",add:"اضف للسلة",added:"اتضاف",addedTo:"اتضاف للسلة:",viewCart:"شوف السلة",shipShort:function(){return "الشحن "+shippingText()+" لكل المحافظات"},cartEmptyHint:"لسه مفيش منتجات في السلة. اختار من المنتجات اللي تحت.",removeAria:"احذف المنتج",closeAria:"اقفل السلة",checkout:"أكمل الطلب",coGo:"اعرض السلة",clearCart:"تفريغ السلة",clearAsk:"تفريغ السلة كلها؟ هتشيلي كل المنتجات منها.",sentCleared:"تم إرسال طلبك — السلة اتفضت.",orderNote:"بعد التأكيد تُعرض فاتورتك وتُرسل إلى واتساب في خطوة واحدة. يُسدد المقدم 50% خلال 24 ساعة من التأكيد، والمتبقي عند الاستلام.",unavailable:"غير متاح",askPrice:"السعر عند السؤال",
+  ar:{store:function(){return CONFIG.storeName||"متجري"},cart:"السلة",all:"الكل",add:"اضف للسلة",added:"اتضاف",addedTo:"اتضاف للسلة:",viewCart:"شوف السلة",shipShort:function(){return "الشحن يُتفق عليه على واتساب"},cartEmptyHint:"لسه مفيش منتجات في السلة. اختار من المنتجات اللي تحت.",removeAria:"احذف المنتج",closeAria:"اقفل السلة",checkout:"أكمل الطلب",coGo:"اعرض السلة",clearCart:"تفريغ السلة",clearAsk:"تفريغ السلة كلها؟ هتشيلي كل المنتجات منها.",sentCleared:"تم إرسال طلبك — السلة اتفضت.",orderNote:"بعد التأكيد تُعرض فاتورتك وتُرسل إلى واتساب في خطوة واحدة. يُسدد المقدم 50% خلال 24 ساعة من التأكيد، والمتبقي عند الاستلام.",unavailable:"غير متاح",askPrice:"السعر عند السؤال",
     currency:"جنيه",emptyCart:"السلة فاضية",total:"الاجمالي",order:"تأكيد الطلب",back:"رجوع للمنتجات",
     namePh:"الاسم",addrPh:"العنوان",phonePh:"رقم الموبايل",foot:"الطلب بيتم عن طريق واتساب",lang:"English",
     phoneReq:"اكتب رقم الموبايل الأول عشان نقدر نكلمك.",phoneBad:"رقم الموبايل مش مظبوط. اكتبه بالأرقام زي 01012345678.",orderPhone:"الموبايل",
@@ -1065,7 +1234,7 @@ var STR={
     netErr:"مش قادرين نحمّل المنتجات دلوقتي. اتأكدي من اتصال النت وجربي تاني.",
     one:"منتج واحد",two:"منتجين",many:"{n} منتجات",agreed:"يتحدد في الواتساب",
     orderNew:"طلب جديد من ",orderTotal:"الاجمالي",orderName:"الاسم",orderAddr:"العنوان",defCat:"منتجات",
-    orderShip:function(){return "الشحن على العميل: "+shippingText()+" لكل المحافظات"},
+    orderShip:function(){return "الشحن: يُتفق عليه على واتساب"},
     orderPay:"الدفع: كاش عند الاستلام أو محفظة موبايل (رقم المحفظة: "+CONFIG.walletNumber+")",
     off:function(n){return n+"%"},offWord:"خصم",
     ship:function(){return "بنشحن لكل محافظات مصر — التوصيل خلال "+CONFIG.shipDays},
@@ -1085,14 +1254,14 @@ var STR={
     pay:function(){return "الدفع: <b>"+depositPct()+"% مقدم</b> بعد تأكيد الطلب وقبل الشحن (محفظة موبايل أو إنستا باي)، والباقي عند الاستلام.<br>محفظة موبايل: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")"+(String(CONFIG.instapay||"").trim()?"<br>إنستا باي: <b>"+esc(CONFIG.instapay)+"</b>":"")+"<br>وابعت صورة التحويل في الواتساب."},
     waLbl:"واتساب",mailLbl:"إيميل",fbLbl:"فيسبوك",
     askBtn:"اسأل عن السعر",
-    footShip:function(){return "بنشحن لكل محافظات مصر — التوصيل خلال "+CONFIG.shipDays+" — الشحن "+shippingText("ar")},
+    footShip:function(){return "بنشحن لكل محافظات مصر — التوصيل خلال "+CONFIG.shipDays+" — الشحن يُتفق عليه على واتساب"},
     footReplace:"راجع طلبك قبل ما تأكد الاستلام — لو فيه عيب، بيترجع",
-    shipFeeLbl:"الشحن",subtotalLbl:"المجموع الفرعي",
-    shipFeeLine:function(){return "الشحن "+shippingText()+" لكل المحافظات، على العميل"},
+    shipFeeLbl:"الشحن",free:"مجاني",subtotalLbl:"المجموع الفرعي",
+    shipFeeLine:function(){return "الشحن يُتفق عليه على واتساب"},
     footPay:function(){return "الدفع: "+depositPct()+"% مقدم بعد تأكيد الطلب، والباقي عند الاستلام"},
     repLine:"راجع طلبك قبل ما تأكد الاستلام — لو فيه عيب، بيترجع",
     termsTitle:"شروط الدفع",
-    termsBody:function(){return "<b>المقدم "+depositPct()+"%</b> من إجمالي الفاتورة (شاملاً الشحن) يُسدد بعد تأكيد الطلب وقبل الشحن (محفظة موبايل أو إنستاباي)، والمتبقي عند الاستلام.<br><b>مدة السداد:</b> "+deadlineText("ar")+" من تأكيد الطلب، وإذا لم يُسدد المقدم خلال هذه المدة يُلغى الطلب.<br>الشحن "+shippingText("ar")+" لجميع المحافظات على العميل."},
+    termsBody:function(){return "<b>المقدم "+depositPct()+"%</b> من إجمالي الفاتورة (شاملاً الشحن) يُسدد بعد تأكيد الطلب وقبل الشحن (محفظة موبايل أو إنستاباي)، والمتبقي عند الاستلام.<br><b>مدة السداد:</b> "+deadlineText("ar")+" من تأكيد الطلب، وإذا لم يُسدد المقدم خلال هذه المدة يُلغى الطلب.<br>الشحن يُتفق عليه على واتساب بعد الطلب."},
     depositLbl:function(){return "المقدم المطلوب ("+depositPct()+"%)"},
     balanceLbl:"المتبقي عند الاستلام",
     deadlineLbl:"آخر موعد لسداد المقدم",
@@ -1112,7 +1281,7 @@ var STR={
     payHolder:function(){return "اسم المحفظة: "+CONFIG.walletName},
     payProof:"بعد التحويل أرسل صورة التحويل على واتساب لتأكيد الطلب.",
     lastInv:"آخر فاتورة"},
-  en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",added:"Added",addedTo:"Added to cart:",viewCart:"View cart",shipShort:function(){return "Shipping "+shippingText()+" to all governorates"},cartEmptyHint:"No products in your cart yet. Pick something from the list below.",removeAria:"Remove item",closeAria:"Close cart",checkout:"Checkout",coGo:"View cart",clearCart:"Empty cart",clearAsk:"Empty the whole cart? All items will be removed.",sentCleared:"Your order was sent — the cart is now empty.",orderNote:"After you confirm, your invoice appears — send it on WhatsApp in one step. 50% deposit within 24 hours of confirmation, balance on delivery.",unavailable:"Out of stock",askPrice:"Price on request",
+  en:{store:function(){return CONFIG.storeNameEn||"My Store"},cart:"Cart",all:"All",add:"Add to cart",added:"Added",addedTo:"Added to cart:",viewCart:"View cart",shipShort:function(){return "Shipping is agreed on WhatsApp"},cartEmptyHint:"No products in your cart yet. Pick something from the list below.",removeAria:"Remove item",closeAria:"Close cart",checkout:"Checkout",coGo:"View cart",clearCart:"Empty cart",clearAsk:"Empty the whole cart? All items will be removed.",sentCleared:"Your order was sent — the cart is now empty.",orderNote:"After you confirm, your invoice appears — send it on WhatsApp in one step. 50% deposit within 24 hours of confirmation, balance on delivery.",unavailable:"Out of stock",askPrice:"Price on request",
     currency:"EGP",emptyCart:"Your cart is empty",total:"Total",order:"Confirm order",back:"Back to products",
     namePh:"Your name",addrPh:"Your address",phonePh:"Your mobile number",foot:"Orders are placed on WhatsApp",lang:"العربية",
     phoneReq:"Please enter your mobile number so we can reach you.",phoneBad:"That mobile number does not look right. Use digits only, like 01012345678.",orderPhone:"Phone",
@@ -1123,7 +1292,7 @@ var STR={
     netErr:"Could not load the products. Check your internet and try again.",
     one:"1 product",two:"2 products",many:"{n} products",agreed:"to be agreed",
     orderNew:"New order from ",orderTotal:"Total",orderName:"Name",orderAddr:"Address",defCat:"Products",
-    orderShip:function(){return "Shipping paid by the customer: "+shippingText()+" to all governorates"},
+    orderShip:function(){return "Shipping: agreed on WhatsApp"},
     orderPay:"Payment: cash on delivery or mobile wallet (wallet number: "+CONFIG.walletNumber+")",
     off:function(n){return n+"%"},offWord:"off",
     ship:function(){return "We ship to all governorates in Egypt — delivery in "+CONFIG.shipDaysEn},
@@ -1143,14 +1312,14 @@ var STR={
     pay:function(){return "Payment: <b>"+depositPct()+"% deposit</b> after the order is confirmed and before shipping (mobile wallet or InstaPay), balance on delivery.<br>Mobile wallet: <b>"+esc(CONFIG.walletNumber)+"</b> ("+esc(CONFIG.walletName)+")"+(String(CONFIG.instapay||"").trim()?"<br>InstaPay: <b>"+esc(CONFIG.instapay)+"</b>":"")+"<br>Send the transfer screenshot on WhatsApp."},
     waLbl:"WhatsApp",mailLbl:"Email",fbLbl:"Facebook",
     askBtn:"Ask for price",
-    footShip:function(){return "We ship to all governorates in Egypt — delivery in "+CONFIG.shipDaysEn+" — shipping "+shippingText()},
+    footShip:function(){return "We ship to all governorates in Egypt — delivery in "+CONFIG.shipDaysEn+" — shipping agreed on WhatsApp"},
     footReplace:"Check your order before you confirm receipt — if something is faulty, it goes back",
-    shipFeeLbl:"Shipping",subtotalLbl:"Subtotal",
-    shipFeeLine:function(){return "Shipping "+shippingText()+" to all governorates, paid by the customer"},
+    shipFeeLbl:"Shipping",free:"Free",subtotalLbl:"Subtotal",
+    shipFeeLine:function(){return "Shipping is agreed on WhatsApp"},
     footPay:function(){return "Payment: "+depositPct()+"% deposit after the order is confirmed, balance on delivery"},
     repLine:"Check your order before you confirm receipt — if something is faulty, it goes back",
     termsTitle:"Payment terms",
-    termsBody:function(){return "<b>"+depositPct()+"% deposit</b> of the invoice total (including shipping), paid after the order is confirmed and before shipping (mobile wallet or InstaPay). Balance on delivery.<br><b>Deadline:</b> "+deadlineText("en")+" from order confirmation. If the deposit is not paid in time, the order is cancelled.<br>Shipping "+shippingText()+" to all governorates, paid by the customer."},
+    termsBody:function(){return "<b>"+depositPct()+"% deposit</b> of the invoice total (including shipping), paid after the order is confirmed and before shipping (mobile wallet or InstaPay). Balance on delivery.<br><b>Deadline:</b> "+deadlineText("en")+" from order confirmation. If the deposit is not paid in time, the order is cancelled.<br>Shipping is agreed on WhatsApp after the order."},
     depositLbl:function(){return "Deposit due ("+depositPct()+"%)"},
     balanceLbl:"Balance on delivery",
     deadlineLbl:"Deposit deadline",
@@ -1263,7 +1432,7 @@ var THEME=(function(){
     cur=(t==="dark")?"dark":"light";
     document.documentElement.setAttribute("data-theme",cur);
     var m=document.querySelector('meta[name="theme-color"]');
-    if(m) m.setAttribute("content",cur==="dark"?"#12100E":"#FBF8F3");
+    if(m) m.setAttribute("content",cur==="dark"?"#1A1210":"#FBF8F3");
     paintBtn();
   }
   function paintBtn(){
@@ -1845,14 +2014,14 @@ function upd(){
   document.getElementById("items").innerHTML=h;
   document.getElementById("cart").classList.toggle("empty",n===0);
   document.getElementById("cartHeadCount").textContent=n>0?countText(n):"";
-  var sub=t, sh=(n>0)?shippingFee():0, grand=Math.round((sub+sh)*100)/100;
+  var sub=t, sh=0, grand=   /* الشحن مش في الإجمالي — بيتفق عليه على واتساب */Math.round((sub+sh)*100)/100;
   document.getElementById("total").textContent=n>0?fmtMoney(grand)+" "+UI("currency"):UI("agreed");
   var sp=document.getElementById("split");
   if(sp){
     var dp=depositOf(grand);
     sp.innerHTML = n>0
       ? '<div class="srow"><span>'+esc(UI("subtotalLbl"))+'</span><b>'+esc(fmtMoney(sub)+" "+UI("currency"))+'</b></div>'+
-        '<div class="srow"><span>'+esc(UI("shipFeeLbl"))+'</span><b>'+esc(fmtMoney(sh)+" "+UI("currency"))+'</b></div>'+
+        
         '<div class="srow"><span>'+esc(UI("depositLbl"))+'</span><b>'+esc(fmtMoney(dp)+" "+UI("currency"))+'</b></div>'+
         '<div class="srow"><span>'+esc(UI("balanceLbl"))+'</span><b>'+esc(fmtMoney(Math.round((grand-dp)*100)/100)+" "+UI("currency"))+'</b></div>'
       : "";
@@ -1887,7 +2056,7 @@ function orderText(){
     l.push(A.balanceLbl+": "+fmtMoney(Math.round((t-dp)*100)/100)+" "+A.currency);
   }
   l.push(A.deadlineLbl+": "+deadlineText("ar")+" من تأكيد الطلب");
-  l.push(A.orderShip);
+  l.push(A.orderShip());
   l.push(A.orderPay);
   l.push("الاسم: "+(document.getElementById("cname").value||"-"));
   l.push(A.orderPhone+": "+(normPhone(document.getElementById("cphone").value)||"-"));
@@ -1932,11 +2101,12 @@ function orderPayload(){
     q=cart[k]; total+=p.price*q;
     items.push({name:nameArOf(p),key:p.name,qty:q,price:p.price});
   }
-  var sub=Math.round(total*100)/100, sh=keys.length?shippingFee():0;
+  var cityV=(document.getElementById("ccity").value||"").trim();
+  var sub=Math.round(total*100)/100, sh=0;   /* الشحن بيتفق عليه على واتساب، مش في الفاتورة */
   return {id:orderId(), subtotal:sub, shipping:sh, total:Math.round((sub+sh)*100)/100,
     name:(document.getElementById("cname").value||"").trim(),
     phone:normPhone(document.getElementById("cphone").value),
-    city:(document.getElementById("ccity").value||"").trim(),
+    city:cityV,
     address:(document.getElementById("caddr").value||"").trim(),
     landmark:(document.getElementById("clandmark").value||"").trim(),
     note:(document.getElementById("corderNote").value||"").trim(),
@@ -1964,7 +2134,7 @@ function sendOrder(){
   if(!ph){ document.getElementById("cphone").focus(); alert(UI("phoneReq")); return }
   if(!/^[0-9]{10,13}$/.test(ph)){ document.getElementById("cphone").focus(); alert(UI("phoneBad")); return }
   if(!(document.getElementById("cname").value||"").trim()){document.getElementById("cname").focus();alert(I18N.get()==="ar"?"اكتبي اسمك من فضلك.":"Please enter your name.");return}
-  if(!(document.getElementById("ccity").value||"").trim()){document.getElementById("ccity").focus();alert(I18N.get()==="ar"?"اكتبي المحافظة أو المدينة.":"Please enter your city or governorate.");return}
+  if(!(document.getElementById("ccity").value||"").trim()){document.getElementById("ccity").focus();alert(I18N.get()==="ar"?"اختاري المحافظة.":"Please choose your governorate.");return}
   if(!(document.getElementById("caddr").value||"").trim()){document.getElementById("caddr").focus();alert(I18N.get()==="ar"?"اكتبي العنوان بالتفصيل.":"Please enter your full address.");return}
   if(ordering) return;
   ordering=true;
@@ -2129,36 +2299,40 @@ function buildInvoice(pl){
 /* نص الفاتورة (بيتبعت على واتساب / إيميل / نسخ) — بالعربي عشان العميل */
 function invoiceLines(inv){
   var A=STR.ar, l=[], i, it;
-  l.push(A.invTitle+" — "+CONFIG.storeName);
+  l.push("*"+A.invTitle+" — "+CONFIG.storeName+"*");
   l.push("رقم الطلب: "+inv.no);
   l.push("التاريخ: "+inv.date);
   l.push("");
+  l.push("*المنتجات*");
   for(i=0;i<inv.items.length;i++){
     it=inv.items[i];
-    l.push("- "+it.name+" × "+it.qty+" = "+((it.price>0)?(fmtMoney(it.price*it.qty)+" "+A.currency):A.askPrice));
+    l.push("• "+it.name+" × "+it.qty+" = "+((it.price>0)?(fmtMoney(it.price*it.qty)+" "+A.currency):A.askPrice));
   }
   l.push("");
+  l.push("*الحساب*");
   l.push(A.subtotalLbl+": "+fmtMoney(inv.subtotal)+" "+A.currency);
-  if(inv.shipping>0) l.push(A.shipFeeLbl+": "+fmtMoney(inv.shipping)+" "+A.currency);
-  l.push(A.invSumLbl+": "+fmtMoney(inv.total)+" "+A.currency);
+  l.push("*"+A.invSumLbl+": "+fmtMoney(inv.total)+" "+A.currency+"*");
   l.push(A.depositLbl()+": "+fmtMoney(inv.deposit)+" "+A.currency);
   l.push(A.balanceLbl+": "+fmtMoney(inv.balance)+" "+A.currency);
-  l.push(A.deadlineLbl+": "+inv.deadline+" (خلال "+deadlineText("ar")+" من تأكيد الطلب)");
+  l.push("الشحن: يُتفق عليه على واتساب.");
   l.push("");
+  l.push("*السداد*");
   l.push(A.payHead+": "+A.payChannel+" "+CONFIG.walletNumber);
   l.push(A.payProof);
+  l.push("آخر موعد لسداد المقدم: "+inv.deadline+" (خلال "+deadlineText("ar")+" من تأكيد الطلب)");
   l.push("");
-  l.push("اسم العميل: "+(inv.name||"-"));
-  l.push("رقم الموبايل: "+(inv.phone||"-"));
+  l.push("*بيانات العميل*");
+  l.push("الاسم: "+(inv.name||"-"));
+  l.push("الموبايل: "+(inv.phone||"-"));
   l.push("المحافظة: "+(inv.city||"-"));
   l.push("العنوان: "+(inv.address||"-"));
   if(inv.landmark) l.push("علامة مميزة: "+inv.landmark);
   if(inv.note) l.push("ملاحظات: "+inv.note);
   l.push("");
-  l.push(A.invDeliver);
+  l.push(A.invDeliver());
   l.push(A.invReturn);
   l.push("");
-  l.push(A.invThanks);
+  l.push(A.invThanks());
   l.push(CONFIG.storeName+" — واتساب "+CONFIG.phoneDisplay+" — "+CONFIG.email);
   return l;
 }
@@ -2190,7 +2364,7 @@ function renderInvoice(inv){
     '<table class="invTbl"><tbody>'+rows+'</tbody></table>'+
     '<div class="invSum">'+
       '<div class="srow"><span>'+esc(UI("subtotalLbl"))+'</span><b>'+esc(money(inv.subtotal))+'</b></div>'+
-      '<div class="srow"><span>'+esc(UI("shipFeeLbl"))+'</span><b>'+esc(money(inv.shipping))+'</b></div>'+
+      (inv.shipping>0?'<div class="srow"><span>'+esc(UI("shipFeeLbl"))+'</span><b>'+esc(money(inv.shipping))+'</b></div>':'')+
       '<div class="srow big"><span>'+esc(UI("invSumLbl"))+'</span><b>'+esc(money(inv.total))+'</b></div>'+
       '<div class="srow"><span>'+esc(UI("depositLbl"))+'</span><b>'+esc(money(inv.deposit))+'</b></div>'+
       '<div class="srow"><span>'+esc(UI("balanceLbl"))+'</span><b>'+esc(money(inv.balance))+'</b></div>'+
@@ -2199,7 +2373,7 @@ function renderInvoice(inv){
     '<div class="invNote">'+UI("invNote2")+'<br>'+esc(UI("deadlineLbl"))+': <bdi dir="ltr">'+esc(inv.deadline)+'</bdi></div>'+
     '<div class="invNote">'+esc(UI("invCustomer"))+': '+esc(inv.name||"-")+' — <bdi dir="ltr">'+esc(inv.phone||"-")+'</bdi>'+
       (inv.city?'<br>'+esc(inv.city):'')+(inv.address?'<br>'+esc(inv.address):'')+'</div>'+
-    '<div class="invNote">'+esc(UI("invDeliver"))+'<br>'+esc(UI("invReturn"))+'</div>'+
+    '<div class="invNote">الشحن: يُتفق عليه على واتساب.<br>'+esc(UI("invDeliver"))+'<br>'+esc(UI("invReturn"))+'</div>'+
     '<div class="invThanks">'+esc(UI("invThanks"))+'</div>';
   var ml=document.getElementById("invMail");
   if(ml) ml.setAttribute("href","mailto:"+CONFIG.email+
@@ -2328,6 +2502,8 @@ function fbSubmit(){
 }
 
 /* ---------- الأحداث ---------- */
+var ccityEl=document.getElementById("ccity");
+if(ccityEl) ccityEl.addEventListener("change",function(){ upd(); });
 document.getElementById("q").addEventListener("input",function(){ searchQ=this.value; paintQ(); onSearch() });
 document.getElementById("q").addEventListener("keydown",function(e){
   if(e.key==="Escape"){ e.preventDefault(); clearSearch() }
@@ -2522,7 +2698,7 @@ function applyLabels(){
   document.getElementById("cname").placeholder=UI("namePh");
   document.getElementById("cphone").placeholder=UI("phonePh");
   document.getElementById("caddr").placeholder=UI("addrPh");
-  document.getElementById("ccity").placeholder=(l==="ar"?"المحافظة / المدينة":"Governorate / city");
+  var ccPh=document.getElementById("ccityPh"); if(ccPh) ccPh.textContent=(l==="ar"?"اختار المحافظة":"Choose governorate");
   document.getElementById("clandmark").placeholder=(l==="ar"?"علامة مميزة (اختياري)":"Landmark (optional)");
   document.getElementById("corderNote").placeholder=(l==="ar"?"ملاحظات على الطلب (اختياري)":"Order notes (optional)");
   document.getElementById("sortLabel").textContent=(l==="ar"?"ترتيب:":"Sort:");
