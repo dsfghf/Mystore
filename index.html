@@ -1194,6 +1194,8 @@ var CONFIG = {
   shippingFee: 100,
   /* مدة دفع المقدم بالساعات: 24 = يوم واحد. غيّري الرقم ده بس لو عايزة مدة تانية */
   depositDeadlineHours: 24,
+  /* أقسام بتتدخل السلة من غير سعر (المدرسين): السعر يتحدد بعد التأكيد */
+  addNoPriceCats: ["المدرسين","مدرسين","المدرسين ","الاكاديمية","الأكاديمية","Acad","acad"],
   /* نسبة المقدم من إجمالي الفاتورة */
   depositPct: 50,
   /* عنوان إنستا باي — نفس رقم المحفظة (بسمة أكدت إنه على نفس الرقم) */
@@ -1278,7 +1280,7 @@ var STR={
     footPay:function(){return "الدفع: "+depositPct()+"% مقدم بعد تأكيد الطلب، والباقي عند الاستلام"},
     repLine:"راجع طلبك قبل ما تأكد الاستلام — لو فيه عيب، بيترجع",
     termsTitle:"شروط الدفع",
-    termsBody:function(){return "<b>المقدم "+depositPct()+"%</b> من إجمالي الفاتورة (شاملاً الشحن) يُسدد بعد تأكيد الطلب وقبل الشحن (محفظة موبايل أو إنستاباي)، والمتبقي عند الاستلام.<br><b>مدة السداد:</b> "+deadlineText("ar")+" من تأكيد الطلب، وإذا لم يُسدد المقدم خلال هذه المدة يُلغى الطلب.<br>الشحن يُتفق عليه على واتساب بعد الطلب."},
+    termsBody:function(){return "<b>المقدم "+depositPct()+"%</b> من إجمالي الفاتورة يُسدد بعد تأكيد الطلب وقبل الشحن (محفظة موبايل أو إنستاباي)، والمتبقي عند الاستلام.<br><b>مدة السداد:</b> "+deadlineText("ar")+" من تأكيد الطلب، وإذا لم يُسدد المقدم خلال هذه المدة يُلغى الطلب.<br>الشحن يُتفق عليه على واتساب بعد الطلب."},
     depositLbl:function(){return "المقدم المطلوب ("+depositPct()+"%)"},
     balanceLbl:"المتبقي عند الاستلام",
     deadlineLbl:"آخر موعد لسداد المقدم",
@@ -1336,7 +1338,7 @@ var STR={
     footPay:function(){return "Payment: "+depositPct()+"% deposit after the order is confirmed, balance on delivery"},
     repLine:"Check your order before you confirm receipt — if something is faulty, it goes back",
     termsTitle:"Payment terms",
-    termsBody:function(){return "<b>"+depositPct()+"% deposit</b> of the invoice total (including shipping), paid after the order is confirmed and before shipping (mobile wallet or InstaPay). Balance on delivery.<br><b>Deadline:</b> "+deadlineText("en")+" from order confirmation. If the deposit is not paid in time, the order is cancelled.<br>Shipping is agreed on WhatsApp after the order."},
+    termsBody:function(){return "<b>"+depositPct()+"% deposit</b> of the invoice total, paid after the order is confirmed and before shipping (mobile wallet or InstaPay). Balance on delivery.<br><b>Deadline:</b> "+deadlineText("en")+" from order confirmation. If the deposit is not paid in time, the order is cancelled.<br>Shipping is agreed on WhatsApp after the order."},
     depositLbl:function(){return "Deposit due ("+depositPct()+"%)"},
     balanceLbl:"Balance on delivery",
     deadlineLbl:"Deposit deadline",
@@ -1841,7 +1843,7 @@ function cardHTML(p){
   /* زرار المنتج: متاح وعنده سعر = أضف للسلة، متاح من غير سعر = اسأل عن السعر على واتساب */
   var btn;
   if(!av) btn='<button class="add" type="button" disabled>'+esc(UI("unavailable"))+'</button>';
-  else if(p.price>0) btn='<button class="add" data-add="'+p.id+'">'+esc(UI("add"))+'</button>';
+  else if(canAdd(p)) btn='<button class="add" data-add="'+p.id+'">'+esc(UI("add"))+'</button>';
   else btn='<button class="add ask" type="button" data-ask="'+p.id+'">'+ICO.wa+'<span>'+esc(UI("askBtn"))+'</span></button>';
   return '<div class="card'+(av?"":" off")+'" data-id="'+p.id+'" role="button" tabindex="0">'+thumb+
     '<div class="b"><h3>'+esc(nameOf(p))+'</h3><p>'+esc(descOf(p))+'</p>'+
@@ -1911,7 +1913,7 @@ function paintGalMeta(p){
   delete b.dataset.ask;
   if(!av){
     b.className="add"; b.disabled=true; b.dataset.add=p.id; b.textContent=UI("unavailable");
-  } else if(p.price>0){
+  } else if(canAdd(p)){
     b.className="add"; b.disabled=false; b.dataset.add=p.id;
     b.innerHTML=doneTimers[p.id]?(ICO.check+'<span>'+esc(UI("added"))+'</span>'):esc(UI("add"));
   } else {
@@ -2005,9 +2007,19 @@ function closeGallery(){
 }
 
 /* ---------- السلة ---------- */
+function isNoPriceCat(p){
+  var c=String((p&&p.category)||"").trim();
+  if(!c) return false;
+  var L=CONFIG.addNoPriceCats||[],i;
+  for(i=0;i<L.length;i++){ if(c===String(L[i]).trim()) return true }
+  var lc=c.toLowerCase();
+  if(lc.indexOf("acad")>-1||lc.indexOf("مدرس")>-1) return true;
+  return false;
+}
+function canAdd(p){ return !!(p&&inStock(p)&&(p.price>0||isNoPriceCat(p))) }
 function addToCart(id){
   var p=byId(id); if(!p||!inStock(p)) return;
-  if(!(p.price>0)) return;   /* منتج من غير سعر: بيتكلم على واتساب، مش بيدخل السلة */
+  if(!canAdd(p)) return;   /* منتج من غير سعر ومش في قسم المدرسين: بيتكلم على واتساب */
   var cur=cart[id]||0;
   if(p.stock!==null&&cur>=p.stock) return;
   cart[id]=cur+1; upd();
